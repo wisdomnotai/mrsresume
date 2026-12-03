@@ -5,6 +5,7 @@ import EducationForm from "../components/EducationForm";
 import ExperienceForm from "../components/ExperienceForm";
 import SkillsForm from "../components/SkillsForm";
 import ProjectsForm from "../components/ProjectsForm";
+import ResumePreview from "../components/ResumePreview";
 import "../styles/Builder.css";
 
 function Builder() {
@@ -50,6 +51,7 @@ function Builder() {
   resumeData={resumeData}
   setResumeData={setResumeData}
 />
+<ResumePreview resumeData={resumeData} />
     </main>
   );
 }
