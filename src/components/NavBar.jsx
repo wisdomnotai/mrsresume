@@ -17,7 +17,7 @@ function Navbar() {
       <div className="nav-links">
         <a href="#features">Features</a>
         <a href="#how-it-works">How it works</a>
-        <a href="#get-started">Templates</a>
+        <a href="#templates">Templates</a>
       </div>
 
       <a href="#get-started" className="nav-cta">
@@ -27,7 +27,7 @@ function Navbar() {
       <button
         className="menu-toggle"
         onClick={toggleMenu}
-        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
         aria-expanded={menuOpen}
       >
         {menuOpen ? "✕" : "☰"}
@@ -37,8 +37,10 @@ function Navbar() {
         <div className="mobile-menu">
           <a href="#features" onClick={toggleMenu}>Features</a>
           <a href="#how-it-works" onClick={toggleMenu}>How it works</a>
-          <a href="#get-started" onClick={toggleMenu}>Templates</a>
-          <a href="#get-started" onClick={toggleMenu}>Build my resume</a>
+          <a href="#templates" onClick={toggleMenu}>Templates</a>
+          <a href="#get-started" onClick={toggleMenu}>
+            Build my resume
+          </a>
         </div>
       )}
     </nav>
