@@ -1,82 +1,214 @@
 
+/* ==============================
+   ATS RESUME PREVIEW
+================================ */
+
 .resume-preview {
   width: 100%;
   max-width: 800px;
+  min-height: 1123px;
   margin: 40px auto;
-  padding: 48px;
-  background: white;
-  color: #222;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding: 48px 56px;
+
+  background: #ffffff;
+  color: #000000;
+
+  border: 1px solid #d1d5db;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+
   font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.45;
+
   box-sizing: border-box;
 }
 
+/* ==============================
+   HEADER
+================================ */
+
 .resume-header {
-  text-align: center;
-  padding-bottom: 24px;
-  border-bottom: 2px solid #222;
+  text-align: left;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid #000000;
 }
 
 .resume-header h1 {
-  font-size: 30px;
-  margin-bottom: 8px;
+  font-size: 25pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 5px;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
 }
 
 .resume-header h2 {
-  font-size: 18px;
-  font-weight: normal;
-  margin-bottom: 12px;
+  font-size: 12pt;
+  font-weight: 400;
+  margin: 0 0 9px;
+  color: #222222;
 }
 
 .resume-contact {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  font-size: 12px;
-  color: #555;
+  gap: 5px 12px;
+
+  font-size: 9.5pt;
+  color: #222222;
 }
 
-.resume-contact a,
-.resume-item a {
-  color: #333;
+.resume-contact a {
+  color: #000000;
+  text-decoration: none;
 }
+
+/* ==============================
+   RESUME SECTIONS
+================================ */
 
 .resume-section {
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 .resume-section h3 {
-  font-size: 16px;
+  font-size: 11pt;
+  font-weight: 700;
   text-transform: uppercase;
-  border-bottom: 1px solid #999;
-  padding-bottom: 8px;
-  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+
+  margin: 0 0 11px;
+  padding-bottom: 4px;
+
+  border-bottom: 1px solid #000000;
 }
 
+/* ==============================
+   RESUME ITEMS
+================================ */
+
 .resume-item {
-  margin-bottom: 18px;
+  margin-bottom: 13px;
+}
+
+.resume-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
 }
 
 .resume-item h4 {
-  font-size: 15px;
-  margin-bottom: 6px;
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 0 0 3px;
 }
 
-.resume-item p,
-.resume-section > p {
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 5px;
+.resume-item-header span {
+  font-size: 9.5pt;
+  font-style: italic;
+  white-space: nowrap;
 }
+
+.resume-subtitle {
+  font-size: 10pt;
+  font-style: italic;
+  margin: 2px 0 5px;
+}
+
+.resume-description {
+  font-size: 10pt;
+  line-height: 1.5;
+  margin: 4px 0;
+  white-space: pre-line;
+}
+
+.resume-item a {
+  color: #000000;
+  font-size: 9.5pt;
+  text-decoration: underline;
+}
+
+/* ==============================
+   SKILLS
+================================ */
+
+.resume-skills {
+  font-size: 10pt;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
 
 @media (max-width: 600px) {
   .resume-preview {
-    padding: 24px 18px;
+    padding: 28px 20px;
+    margin: 20px auto;
+    min-height: auto;
   }
 
   .resume-header h1 {
-    font-size: 24px;
+    font-size: 21pt;
+  }
+
+  .resume-header h2 {
+    font-size: 11pt;
+  }
+
+  .resume-contact {
+    gap: 6px 10px;
+    font-size: 9pt;
+  }
+
+  .resume-item-header {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .resume-item-header span {
+    white-space: normal;
+  }
+}
+
+/* ==============================
+   PRINT STYLING
+================================ */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .resume-preview {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    box-shadow: none;
+  }
+
+  .resume-section {
+    break-inside: avoid;
+  }
+
+  .resume-item {
+    break-inside: avoid;
+  }
+
+  .resume-contact a,
+  .resume-item a {
+    color: #000000;
+    text-decoration: none;
   }
 }

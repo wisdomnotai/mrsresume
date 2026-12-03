@@ -5,7 +5,7 @@ function ResumePreview({ resumeData }) {
 
   return (
     <section className="resume-preview">
-      {/* Personal information */}
+      {/* Resume header */}
       <header className="resume-header">
         <h1>
           {personalInfo.firstName} {personalInfo.lastName}
@@ -14,12 +14,32 @@ function ResumePreview({ resumeData }) {
         <h2>{personalInfo.jobTitle}</h2>
 
         <div className="resume-contact">
-          {personalInfo.email && <span>{personalInfo.email}</span>}
-          {personalInfo.phone && <span>{personalInfo.phone}</span>}
-          {personalInfo.location && <span>{personalInfo.location}</span>}
+          {personalInfo.email && (
+            <a href={`mailto:${personalInfo.email}`}>
+              {personalInfo.email}
+            </a>
+          )}
+
+          {personalInfo.phone && (
+            <a href={`tel:${personalInfo.phone}`}>
+              {personalInfo.phone}
+            </a>
+          )}
+
+          {personalInfo.location && (
+            <span>{personalInfo.location}</span>
+          )}
 
           {personalInfo.linkedin && (
-            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer">
+            <a
+              href={
+                personalInfo.linkedin.startsWith("http")
+                  ? personalInfo.linkedin
+                  : `https://${personalInfo.linkedin}`
+              }
+              target="_blank"
+              rel="noreferrer"
+            >
               LinkedIn
             </a>
           )}
@@ -29,20 +49,28 @@ function ResumePreview({ resumeData }) {
       {/* Work experience */}
       {experience.length > 0 && (
         <section className="resume-section">
-          <h3>Work Experience</h3>
+          <h3>Professional Experience</h3>
 
           {experience.map((item, index) => (
-            <div key={index} className="resume-item">
-              <h4>{item.jobTitle}</h4>
-              <p>
+            <article key={index} className="resume-item">
+              <div className="resume-item-header">
+                <h4>{item.jobTitle}</h4>
+                <span>
+                  {item.startDate} – {item.endDate || "Present"}
+                </span>
+              </div>
+
+              <p className="resume-subtitle">
                 {item.company}
                 {item.location && ` | ${item.location}`}
               </p>
-              <p>
-                {item.startDate} - {item.endDate || "Present"}
-              </p>
-              <p>{item.description}</p>
-            </div>
+
+              {item.description && (
+                <p className="resume-description">
+                  {item.description}
+                </p>
+              )}
+            </article>
           ))}
         </section>
       )}
@@ -53,15 +81,19 @@ function ResumePreview({ resumeData }) {
           <h3>Education</h3>
 
           {education.map((item, index) => (
-            <div key={index} className="resume-item">
-              <h4>{item.school}</h4>
-              <p>
-                {item.degree} in {item.fieldOfStudy}
+            <article key={index} className="resume-item">
+              <div className="resume-item-header">
+                <h4>{item.school}</h4>
+                <span>
+                  {item.startDate} – {item.endDate || "Present"}
+                </span>
+              </div>
+
+              <p className="resume-subtitle">
+                {item.degree}
+                {item.fieldOfStudy && ` in ${item.fieldOfStudy}`}
               </p>
-              <p>
-                {item.startDate} - {item.endDate || "Present"}
-              </p>
-            </div>
+            </article>
           ))}
         </section>
       )}
@@ -71,7 +103,9 @@ function ResumePreview({ resumeData }) {
         <section className="resume-section">
           <h3>Skills</h3>
 
-          <p>{skills.join(" • ")}</p>
+          <p className="resume-skills">
+            {skills.join(" • ")}
+          </p>
         </section>
       )}
 
@@ -81,10 +115,20 @@ function ResumePreview({ resumeData }) {
           <h3>Projects</h3>
 
           {projects.map((project, index) => (
-            <div key={index} className="resume-item">
+            <article key={index} className="resume-item">
               <h4>{project.name}</h4>
-              <p>{project.description}</p>
-              <p>Technologies: {project.technologies}</p>
+
+              {project.description && (
+                <p className="resume-description">
+                  {project.description}
+                </p>
+              )}
+
+              {project.technologies && (
+                <p className="resume-subtitle">
+                  Technologies: {project.technologies}
+                </p>
+              )}
 
               {project.projectUrl && (
                 <a
@@ -95,7 +139,7 @@ function ResumePreview({ resumeData }) {
                   View Project
                 </a>
               )}
-            </div>
+            </article>
           ))}
         </section>
       )}
