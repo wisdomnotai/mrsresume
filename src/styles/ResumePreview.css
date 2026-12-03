@@ -1,190 +1,150 @@
 
-/* ==============================
-   ATS RESUME PREVIEW
-================================ */
-
 .resume-preview {
   width: 100%;
-  max-width: 800px;
+  max-width: 794px;
   min-height: 1123px;
-  margin: 40px auto;
-  padding: 48px 56px;
-
-  background: #ffffff;
-  color: #000000;
-
-  border: 1px solid #d1d5db;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 11pt;
-  line-height: 1.45;
+  margin: 30px auto;
+  padding: 55px 60px;
 
   box-sizing: border-box;
+  background: #fff;
+  color: #000;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.45;
+
+  border: 1px solid #ddd;
 }
 
-/* ==============================
-   HEADER
-================================ */
+/* HEADER */
 
 .resume-header {
-  text-align: left;
-  padding-bottom: 14px;
-  border-bottom: 1.5px solid #000000;
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #000;
 }
 
 .resume-header h1 {
-  font-size: 25pt;
+  font-size: 22pt;
   font-weight: 700;
   text-transform: uppercase;
   margin: 0 0 5px;
-  letter-spacing: 0.5px;
-  line-height: 1.2;
 }
 
-.resume-header h2 {
-  font-size: 12pt;
-  font-weight: 400;
-  margin: 0 0 9px;
-  color: #222222;
+.resume-job-title {
+  font-size: 11pt;
+  font-weight: 600;
+  margin: 0 0 8px;
 }
 
 .resume-contact {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 5px 12px;
-
-  font-size: 9.5pt;
-  color: #222222;
+  font-size: 9pt;
 }
 
+.resume-contact span,
 .resume-contact a {
-  color: #000000;
+  color: #000;
   text-decoration: none;
 }
 
-/* ==============================
-   RESUME SECTIONS
-================================ */
+/* SECTIONS */
 
 .resume-section {
-  margin-top: 20px;
+  margin-top: 17px;
 }
 
-.resume-section h3 {
+.resume-section h2 {
   font-size: 11pt;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-
-  margin: 0 0 11px;
+  margin: 0 0 10px;
   padding-bottom: 4px;
-
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid #000;
 }
 
-/* ==============================
-   RESUME ITEMS
-================================ */
+/* ITEMS */
 
 .resume-item {
-  margin-bottom: 13px;
+  margin-bottom: 12px;
 }
 
-.resume-item-header {
+.resume-item-heading {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
 }
 
-.resume-item h4 {
-  font-size: 10.5pt;
+.resume-item h3 {
+  font-size: 10pt;
   font-weight: 700;
   margin: 0 0 3px;
 }
 
-.resume-item-header span {
-  font-size: 9.5pt;
-  font-style: italic;
+.resume-item-heading span {
+  font-size: 9pt;
   white-space: nowrap;
 }
 
-.resume-subtitle {
-  font-size: 10pt;
-  font-style: italic;
+.resume-company {
+  font-size: 9.5pt;
   margin: 2px 0 5px;
 }
 
-.resume-description {
-  font-size: 10pt;
-  line-height: 1.5;
-  margin: 4px 0;
-  white-space: pre-line;
+.resume-item ul {
+  padding-left: 18px;
+  margin: 5px 0;
 }
 
-.resume-item a {
-  color: #000000;
+.resume-item li {
   font-size: 9.5pt;
-  text-decoration: underline;
+  line-height: 1.45;
+  margin-bottom: 3px;
 }
-
-/* ==============================
-   SKILLS
-================================ */
 
 .resume-skills {
-  font-size: 10pt;
+  font-size: 9.5pt;
   line-height: 1.6;
   margin: 0;
 }
 
-/* ==============================
-   RESPONSIVE DESIGN
-================================ */
+/* MOBILE */
 
 @media (max-width: 600px) {
   .resume-preview {
     padding: 28px 20px;
-    margin: 20px auto;
     min-height: auto;
+    margin: 15px auto;
   }
 
   .resume-header h1 {
-    font-size: 21pt;
-  }
-
-  .resume-header h2 {
-    font-size: 11pt;
+    font-size: 19pt;
   }
 
   .resume-contact {
-    gap: 6px 10px;
-    font-size: 9pt;
+    gap: 5px 8px;
   }
 
-  .resume-item-header {
+  .resume-item-heading {
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
   }
 
-  .resume-item-header span {
+  .resume-item-heading span {
     white-space: normal;
   }
 }
 
-/* ==============================
-   PRINT STYLING
-================================ */
+/* PRINT */
 
 @media print {
   @page {
     size: A4;
     margin: 15mm;
-  }
-
-  body {
-    background: #ffffff;
   }
 
   .resume-preview {
@@ -193,22 +153,10 @@
     min-height: auto;
     margin: 0;
     padding: 0;
-
     border: none;
-    box-shadow: none;
-  }
-
-  .resume-section {
-    break-inside: avoid;
   }
 
   .resume-item {
     break-inside: avoid;
-  }
-
-  .resume-contact a,
-  .resume-item a {
-    color: #000000;
-    text-decoration: none;
   }
 }

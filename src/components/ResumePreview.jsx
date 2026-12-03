@@ -3,27 +3,42 @@ function ResumePreview({ resumeData }) {
   const { personalInfo, education, experience, skills, projects } =
     resumeData;
 
-  return (
-    <section className="resume-preview">
-      {/* Resume header */}
-      <header className="resume-header">
-        <h1>
-          {personalInfo.firstName} {personalInfo.lastName}
-        </h1>
+  const fullName = [
+    personalInfo.firstName,
+    personalInfo.lastName,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-        <h2>{personalInfo.jobTitle}</h2>
+  const formatDescription = (description) => {
+    if (!description) return [];
+
+    return description
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+  };
+
+  return (
+    <article className="resume-preview">
+
+      {/* HEADER */}
+      <header className="resume-header">
+        <h1>{fullName || "Your Name"}</h1>
+
+        {personalInfo.jobTitle && (
+          <p className="resume-job-title">
+            {personalInfo.jobTitle}
+          </p>
+        )}
 
         <div className="resume-contact">
           {personalInfo.email && (
-            <a href={`mailto:${personalInfo.email}`}>
-              {personalInfo.email}
-            </a>
+            <span>{personalInfo.email}</span>
           )}
 
           {personalInfo.phone && (
-            <a href={`tel:${personalInfo.phone}`}>
-              {personalInfo.phone}
-            </a>
+            <span>{personalInfo.phone}</span>
           )}
 
           {personalInfo.location && (
@@ -31,119 +46,120 @@ function ResumePreview({ resumeData }) {
           )}
 
           {personalInfo.linkedin && (
-            <a
-              href={
-                personalInfo.linkedin.startsWith("http")
-                  ? personalInfo.linkedin
-                  : `https://${personalInfo.linkedin}`
-              }
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={
+              personalInfo.linkedin.startsWith("http")
+                ? personalInfo.linkedin
+                : `https://${personalInfo.linkedin}`
+            }>
               LinkedIn
             </a>
           )}
         </div>
       </header>
 
-      {/* Work experience */}
+      {/* EXPERIENCE */}
       {experience.length > 0 && (
         <section className="resume-section">
-          <h3>Professional Experience</h3>
+          <h2>PROFESSIONAL EXPERIENCE</h2>
 
           {experience.map((item, index) => (
-            <article key={index} className="resume-item">
-              <div className="resume-item-header">
-                <h4>{item.jobTitle}</h4>
+            <div className="resume-item" key={index}>
+              <div className="resume-item-heading">
+                <h3>{item.jobTitle}</h3>
                 <span>
                   {item.startDate} – {item.endDate || "Present"}
                 </span>
               </div>
 
-              <p className="resume-subtitle">
+              <p className="resume-company">
                 {item.company}
                 {item.location && ` | ${item.location}`}
               </p>
 
-              {item.description && (
-                <p className="resume-description">
-                  {item.description}
-                </p>
+              {formatDescription(item.description).length > 0 && (
+                <ul>
+                  {formatDescription(item.description).map(
+                    (line, bulletIndex) => (
+                      <li key={bulletIndex}>{line}</li>
+                    )
+                  )}
+                </ul>
               )}
-            </article>
+            </div>
           ))}
         </section>
       )}
 
-      {/* Education */}
+      {/* EDUCATION */}
       {education.length > 0 && (
         <section className="resume-section">
-          <h3>Education</h3>
+          <h2>EDUCATION</h2>
 
           {education.map((item, index) => (
-            <article key={index} className="resume-item">
-              <div className="resume-item-header">
-                <h4>{item.school}</h4>
+            <div className="resume-item" key={index}>
+              <div className="resume-item-heading">
+                <h3>{item.school}</h3>
                 <span>
                   {item.startDate} – {item.endDate || "Present"}
                 </span>
               </div>
 
-              <p className="resume-subtitle">
+              <p className="resume-company">
                 {item.degree}
                 {item.fieldOfStudy && ` in ${item.fieldOfStudy}`}
               </p>
-            </article>
+            </div>
           ))}
         </section>
       )}
 
-      {/* Skills */}
+      {/* SKILLS */}
       {skills.length > 0 && (
         <section className="resume-section">
-          <h3>Skills</h3>
+          <h2>TECHNICAL SKILLS</h2>
 
           <p className="resume-skills">
-            {skills.join(" • ")}
+            {skills.join(" | ")}
           </p>
         </section>
       )}
 
-      {/* Projects */}
+      {/* PROJECTS */}
       {projects.length > 0 && (
         <section className="resume-section">
-          <h3>Projects</h3>
+          <h2>PROJECTS</h2>
 
           {projects.map((project, index) => (
-            <article key={index} className="resume-item">
-              <h4>{project.name}</h4>
+            <div className="resume-item" key={index}>
+              <h3>{project.name}</h3>
 
-              {project.description && (
-                <p className="resume-description">
-                  {project.description}
-                </p>
+              {formatDescription(project.description).length > 0 && (
+                <ul>
+                  {formatDescription(project.description).map(
+                    (line, bulletIndex) => (
+                      <li key={bulletIndex}>{line}</li>
+                    )
+                  )}
+                </ul>
               )}
 
               {project.technologies && (
-                <p className="resume-subtitle">
+                <p className="resume-company">
                   Technologies: {project.technologies}
                 </p>
               )}
 
               {project.projectUrl && (
-                <a
-                  href={project.projectUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View Project
-                </a>
+                <p className="resume-company">
+                  Project: {project.projectUrl}
+                </p>
               )}
-            </article>
+            </div>
           ))}
         </section>
       )}
-    </section>
+
+    </article>
   );
 }
 
