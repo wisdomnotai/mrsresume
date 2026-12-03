@@ -1,9 +1,12 @@
+
+import Navbar from "./components/Navbar";
+import "./styles/App.css";
+
 function App() {
   return (
-    <div>
-      <h1>mrsresume</h1>
-      <p>Your next opportunity starts with a better resume.</p>
-    </div>
+    <>
+      <Navbar />
+    </>
   );
 }
 
