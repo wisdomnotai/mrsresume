@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import Landing from "./pages/Landing";
 import Builder from "./pages/Builder";
@@ -13,7 +13,7 @@ function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/builder" element={<AppLayout><Builder /></AppLayout>} />
       <Route path="/404" element={<AppLayout><NotFound /></AppLayout>} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<AppLayout><NotFound /></AppLayout>} />
     </Routes>
   );
 }

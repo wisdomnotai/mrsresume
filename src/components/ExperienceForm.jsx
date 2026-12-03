@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 function ExperienceForm({ resumeData, setResumeData }) {
@@ -71,7 +70,7 @@ function ExperienceForm({ resumeData, setResumeData }) {
         <p>Tell us about your previous and current roles.</p>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <div className="form-group">
           <label htmlFor="company">Company / Organization</label>
           <input

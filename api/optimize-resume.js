@@ -124,13 +124,21 @@ Return the complete resumeData using the same structure and fields. Improve text
 
     return sendJson(response, 200, result.output);
   } catch (error) {
-    const status = error?.statusCode;
-    if (status === 429) {
+    const message = String(error?.message || error?.cause?.message || "").toLowerCase();
+    const status = error?.statusCode || error?.status;
+
+    if (status === 429 || message.includes("rate limit") || message.includes("too many requests")) {
       return sendJson(response, 429, { error: "AI service rate limit reached. Please wait and try again." });
     }
-    if (status === 401 || status === 403) {
-      return sendJson(response, 502, { error: "AI provider authentication failed. Check the server API key configuration." });
+
+    if (status === 401 || status === 403 || message.includes("invalid api key") || message.includes("unauthorized")) {
+      return sendJson(response, 502, { error: "AI provider authentication failed. Check the GROQ_API_KEY server configuration." });
     }
+
+    if (message.includes("network") || message.includes("fetch failed") || message.includes("timeout")) {
+      return sendJson(response, 502, { error: "Could not reach the AI provider. Please try again." });
+    }
+
     return sendJson(response, 502, { error: "Resume optimization failed. Please try again." });
   }
 }

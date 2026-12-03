@@ -401,9 +401,13 @@
   .ai-tools-heading > div { align-items: center; }
   .ai-tools-heading h2 { font-size: 16px; }
   .preview-actions,
-  .ai-review-actions { width: 100%; }
+  .ai-review-actions { display: grid; grid-template-columns: 1fr; }
   .preview-actions button,
-  .ai-review-actions button { flex: 1 1 140px; }
+  .ai-review-actions button { width: 100%; flex: none; }
+  .education-preview button,
+  .experience-preview button,
+  .projects-preview button,
+  .skills-preview li button { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

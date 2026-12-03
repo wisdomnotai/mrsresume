@@ -11,11 +11,8 @@ import "../styles/Builder.css";
 import "../styles/polished.css";
 
 function Builder() {
-  const [currentStep, setCurrentStep] = useState(() => {
-    const saved = Number(localStorage.getItem("mrsresume-current-step"));
-    return saved >= 0 && saved <= 4 ? saved : 0;
-  });
-  const [showPreview, setShowPreview] = useState(() => localStorage.getItem("mrsresume-show-preview") === "true");
+  const [currentStep, setCurrentStep] = useState(0);
+  const [showPreview, setShowPreview] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [resumeData, setResumeData] = useState(() => {
     try {
@@ -50,6 +47,7 @@ function Builder() {
   const [isOptimizing, setIsOptimizing] = useState(false);
   const [optimizationStatus, setOptimizationStatus] = useState("");
   const [optimizationError, setOptimizationError] = useState("");
+  const [navigationError, setNavigationError] = useState("");
 
   const steps = [
     { title: "Personal Information", component: PersonalInfoForm },
@@ -62,18 +60,44 @@ function Builder() {
   const CurrentStepComponent = steps[currentStep].component;
 
   const handleNext = () => {
+    setNavigationError("");
+
+    if (currentStep === 0) {
+      const { firstName, lastName, jobTitle, email } = resumeData.personalInfo;
+      if (!firstName.trim() || !lastName.trim() || !jobTitle.trim()) {
+        setNavigationError("Complete your name and professional title before continuing.");
+        return;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setNavigationError("Enter a valid email address before continuing.");
+        return;
+      }
+    }
+
     if (currentStep < steps.length - 1) {
       setCurrentStep((previousStep) => previousStep + 1);
     }
   };
 
   const handleBack = () => {
+    setNavigationError("");
     if (currentStep > 0) {
       setCurrentStep((previousStep) => previousStep - 1);
     }
   };
 
-  const handleSubmit = () => setShowPreview(true);
+  const handleSubmit = () => {
+    const { firstName, lastName, jobTitle } = resumeData.personalInfo;
+
+    if (!firstName.trim() || !lastName.trim() || !jobTitle.trim()) {
+      setNavigationError("Complete Personal Information before generating your resume.");
+      setCurrentStep(0);
+      return;
+    }
+
+    setNavigationError("");
+    setShowPreview(true);
+  };
 
   const handleEdit = () => {
     setShowPreview(false);
@@ -182,14 +206,6 @@ function Builder() {
     localStorage.setItem("mrsresume-draft", JSON.stringify(resumeData));
   }, [resumeData]);
 
-  useEffect(() => {
-    localStorage.setItem("mrsresume-current-step", String(currentStep));
-  }, [currentStep]);
-
-  useEffect(() => {
-    localStorage.setItem("mrsresume-show-preview", String(showPreview));
-  }, [showPreview]);
-
   const previewData = showOptimized && optimizedData ? optimizedData : resumeData;
 
   return (
@@ -223,6 +239,8 @@ function Builder() {
                 <button type="button" onClick={handleSubmit}>Generate resume</button>
               )}
             </div>
+
+            {navigationError && <div className="navigation-error">{navigationError}</div>}
           </>
         ) : (
           <div className="preview-container">

@@ -27,7 +27,7 @@ function PersonalInfoForm({ resumeData, setResumeData }) {
         <p>Let's start with some basic information about you.</p>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <div className="form-group">
           <label htmlFor="firstName">First name</label>
           <input

@@ -50,7 +50,7 @@ function SkillsForm({ resumeData, setResumeData }) {
         <p>Add the skills that demonstrate what you can do.</p>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <div className="form-group">
           <label htmlFor="skill">Skill</label>
 

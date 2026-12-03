@@ -72,7 +72,7 @@ function ProjectsForm({ resumeData, setResumeData }) {
         <p>Showcase projects that demonstrate your experience and skills.</p>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <div className="form-group">
           <label htmlFor="projectName">Project name</label>
           <input

@@ -180,15 +180,23 @@ button { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 0 0 3px rgba(31, 90, 71, 0.1);
 }
 
+button,
 .builder-container button,
 .ai-tools button {
+  min-width: 0;
+  max-width: 100%;
   min-height: 44px;
+  padding: 10px 16px;
   border: 0;
   border-radius: 10px;
   background: var(--green);
   color: #fff;
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: transform 0.16s, background 0.16s, box-shadow 0.16s;
 }
@@ -305,6 +313,18 @@ button { -webkit-tap-highlight-color: transparent; }
 .ai-error,
 .optimization-banner { border-radius: 10px; }
 
+.navigation-error {
+  max-width: 760px;
+  margin: 12px auto 0;
+  padding: 10px 12px;
+  border: 1px solid #efc7c7;
+  border-radius: 8px;
+  background: #fdeeee;
+  color: #8b1e1e;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
 @media (min-width: 720px) {
   .app-shell-header { height: 72px; padding: 0 32px; }
   .app-brand { font-size: 19px; }
@@ -330,6 +350,23 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 719px) {
   .progress-step-label { display: none; }
   .builder-main { overflow-x: hidden; }
+
+  .step-navigation {
+    flex-wrap: wrap;
+  }
+
+  .step-navigation button,
+  .preview-actions button,
+  .ai-review-actions button,
+  .ai-tools-heading button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .step-navigation button:first-child {
+    max-width: none;
+  }
+
   .preview-layout { display: flex; flex-direction: column-reverse; }
   .ai-tools { width: 100%; }
   .resume-preview-column { width: 100%; overflow-x: auto; }

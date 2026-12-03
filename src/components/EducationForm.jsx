@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 function EducationForm({ resumeData, setResumeData }) {
@@ -14,6 +13,9 @@ function EducationForm({ resumeData, setResumeData }) {
   // Track which education record is being edited
   const [editingIndex, setEditingIndex] = useState(null);
 
+  // Error message for education form validation
+  const [educationError, setEducationError] = useState("");
+
   // Update form inputs whenever the user types
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -27,6 +29,14 @@ function EducationForm({ resumeData, setResumeData }) {
   // Add a new education record or update an existing one
   const handleSubmit = (event) => {
     event.preventDefault();
+
+    // Basic validation to check for empty required fields
+    if (!educationForm.school || !educationForm.degree || !educationForm.fieldOfStudy || !educationForm.startDate) {
+      setEducationError("Please fill in all required fields.");
+      return;
+    } else {
+      setEducationError("");
+    }
 
     setResumeData((previousData) => {
       const updatedEducation = [...previousData.education];
@@ -91,7 +101,7 @@ function EducationForm({ resumeData, setResumeData }) {
         <p>Add your educational background.</p>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <div className="form-group">
           <label htmlFor="school">School / Institution</label>
           <input
@@ -153,6 +163,8 @@ function EducationForm({ resumeData, setResumeData }) {
             onChange={handleChange}
           />
         </div>
+
+        {educationError && <p className="error-message">{educationError}</p>}
 
         <button type="submit">
           {editingIndex !== null ? "Update education" : "Add education"}
