@@ -1,4 +1,28 @@
-function PersonalInfoForm() {
+
+function PersonalInfoForm({ resumeData, setResumeData }) {
+  // Get personal information from the parent component
+  const formData = resumeData.personalInfo;
+
+  // Update form data whenever an input changes
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setResumeData((previousData) => ({
+      ...previousData,
+      personalInfo: {
+        ...previousData.personalInfo,
+        [name]: value,
+      },
+    }));
+  };
+
+  // Handle form submission
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    console.log("Personal information:", formData);
+  };
+
   return (
     <div className="personal-info-form">
       <div className="form-heading">
@@ -6,7 +30,7 @@ function PersonalInfoForm() {
         <p>Let's start with some basic information about you.</p>
       </div>
 
-      <form>
+      <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="firstName">First name</label>
           <input
@@ -14,6 +38,8 @@ function PersonalInfoForm() {
             id="firstName"
             name="firstName"
             placeholder="e.g. John"
+            value={formData.firstName}
+            onChange={handleChange}
           />
         </div>
 
@@ -24,6 +50,8 @@ function PersonalInfoForm() {
             id="lastName"
             name="lastName"
             placeholder="e.g. Doe"
+            value={formData.lastName}
+            onChange={handleChange}
           />
         </div>
 
@@ -34,6 +62,8 @@ function PersonalInfoForm() {
             id="jobTitle"
             name="jobTitle"
             placeholder="e.g. Software Engineer"
+            value={formData.jobTitle}
+            onChange={handleChange}
           />
         </div>
 
@@ -44,6 +74,8 @@ function PersonalInfoForm() {
             id="email"
             name="email"
             placeholder="john@example.com"
+            value={formData.email}
+            onChange={handleChange}
           />
         </div>
 
@@ -54,6 +86,8 @@ function PersonalInfoForm() {
             id="phone"
             name="phone"
             placeholder="+234..."
+            value={formData.phone}
+            onChange={handleChange}
           />
         </div>
 
@@ -64,6 +98,8 @@ function PersonalInfoForm() {
             id="location"
             name="location"
             placeholder="e.g. Ibadan, Nigeria"
+            value={formData.location}
+            onChange={handleChange}
           />
         </div>
 
@@ -74,11 +110,18 @@ function PersonalInfoForm() {
             id="linkedin"
             name="linkedin"
             placeholder="https://linkedin.com/in/..."
+            value={formData.linkedin}
+            onChange={handleChange}
           />
         </div>
 
         <button type="submit">Continue</button>
       </form>
+
+      <div className="form-preview">
+        <h3>Form data preview</h3>
+        <pre>{JSON.stringify(formData, null, 2)}</pre>
+      </div>
     </div>
   );
 }
