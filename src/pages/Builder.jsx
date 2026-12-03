@@ -1,5 +1,4 @@
-import { useState } from "react";
-import html2pdf from "html2pdf.js";
+import { useEffect, useState } from "react";
 
 import PersonalInfoForm from "../components/PersonalInfoForm";
 import EducationForm from "../components/EducationForm";
@@ -12,22 +11,34 @@ import "../styles/Builder.css";
 import "../styles/polished.css";
 
 function Builder() {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [showPreview, setShowPreview] = useState(false);
-  const [resumeData, setResumeData] = useState({
-    personalInfo: {
-      firstName: "",
-      lastName: "",
-      jobTitle: "",
-      email: "",
-      phone: "",
-      location: "",
-      linkedin: "",
-    },
-    education: [],
-    experience: [],
-    skills: [],
-    projects: [],
+  const [currentStep, setCurrentStep] = useState(() => {
+    const saved = Number(localStorage.getItem("mrsresume-current-step"));
+    return saved >= 0 && saved <= 4 ? saved : 0;
+  });
+  const [showPreview, setShowPreview] = useState(() => localStorage.getItem("mrsresume-show-preview") === "true");
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [resumeData, setResumeData] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("mrsresume-draft"));
+      if (saved?.personalInfo && Array.isArray(saved.education) && Array.isArray(saved.experience) && Array.isArray(saved.skills) && Array.isArray(saved.projects)) return saved;
+    } catch {
+      // Ignore invalid saved drafts.
+    }
+    return {
+      personalInfo: {
+        firstName: "",
+        lastName: "",
+        jobTitle: "",
+        email: "",
+        phone: "",
+        location: "",
+        linkedin: "",
+      },
+      education: [],
+      experience: [],
+      skills: [],
+      projects: [],
+    };
   });
 
   const [targetJobTitle, setTargetJobTitle] = useState("");
@@ -122,9 +133,10 @@ function Builder() {
     setOptimizationStatus("Original resume kept. Your data was not changed.");
   };
 
-  const handleDownload = () => {
-    const resume = document.getElementById("resume-to-download");
+  const handleDownload = async () => {
+    if (isDownloading) return;
 
+    const resume = document.getElementById("resume-to-download");
     if (!resume) {
       setOptimizationError("Resume preview not found.");
       return;
@@ -137,31 +149,52 @@ function Builder() {
       .replace(/^-|-$/g, "")
       .toLowerCase();
 
-    const options = {
-      margin: [10, 10, 10, 10],
-      filename: `${name || "resume"}-resume.pdf`,
-      image: { type: "jpeg", quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, letterRendering: true },
-      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-      pagebreak: { mode: ["css", "legacy"] },
-    };
+    setIsDownloading(true);
+    setOptimizationError("");
+    setOptimizationStatus("Preparing your PDF...");
 
-    html2pdf().set(options).from(resume).save();
+    try {
+      const module = await import("html2pdf.js");
+      const html2pdf = module.default;
+
+      await html2pdf()
+        .set({
+          margin: [10, 10, 10, 10],
+          filename: `${name || "resume"}-resume.pdf`,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          pagebreak: { mode: ["css", "legacy"] },
+        })
+        .from(resume)
+        .save();
+
+      setOptimizationStatus("Your resume PDF has been downloaded.");
+    } catch (error) {
+      setOptimizationError(error instanceof Error ? "Could not download the PDF. Please try again." : "Could not download the PDF.");
+      setOptimizationStatus("");
+    } finally {
+      setIsDownloading(false);
+    }
   };
+
+  useEffect(() => {
+    localStorage.setItem("mrsresume-draft", JSON.stringify(resumeData));
+  }, [resumeData]);
+
+  useEffect(() => {
+    localStorage.setItem("mrsresume-current-step", String(currentStep));
+  }, [currentStep]);
+
+  useEffect(() => {
+    localStorage.setItem("mrsresume-show-preview", String(showPreview));
+  }, [showPreview]);
 
   const previewData = showOptimized && optimizedData ? optimizedData : resumeData;
 
   return (
     <div className="builder-container">
-      <header className="app-shell-header">
-        <a className="app-brand" href="#top" aria-label="MrsResume builder home">
-          <span className="app-brand-mark" aria-hidden="true">M</span>
-          <span>mrsresume</span>
-        </a>
-        <span className="draft-status">Draft saved locally</span>
-      </header>
-
-      <main className="builder-main" id="top">
+      <div className="builder-main" id="top">
         {!showPreview ? (
           <>
             <div className="builder-header">
@@ -199,7 +232,7 @@ function Builder() {
 
             <div className="preview-actions">
               <button type="button" onClick={handleEdit}>Edit resume</button>
-              <button type="button" onClick={handleDownload}>Download PDF</button>
+              <button type="button" onClick={handleDownload} disabled={isDownloading}>{isDownloading ? "Preparing PDF..." : "Download PDF"}</button>
             </div>
 
             <div className="preview-layout">
@@ -251,7 +284,7 @@ function Builder() {
             </div>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

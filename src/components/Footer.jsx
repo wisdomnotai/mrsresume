@@ -1,11 +1,13 @@
+import { Link } from "react-router-dom";
+
 function Footer() {
   return (
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-brand">
-          <a href="/" className="logo">
+          <Link to="/" className="logo">
             mrsresume
-          </a>
+          </Link>
 
           <p>
             Helping you turn your experience into
@@ -14,9 +16,9 @@ function Footer() {
         </div>
 
         <div className="footer-links">
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#get-started">Get started</a>
+          <Link to="/#features">Features</Link>
+          <Link to="/#how-it-works">How it works</Link>
+          <Link to="/builder">Get started</Link>
         </div>
       </div>
 

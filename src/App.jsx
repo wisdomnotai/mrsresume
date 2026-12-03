@@ -1,33 +1,21 @@
-// import NavBar from "./components/NavBar";
-// import Hero from "./components/Hero";
-// import Features from "./components/Features";
+import { Routes, Route, Navigate } from "react-router-dom";
 
-// import "./styles/App.css";
-// import HowItWorks from "./components/HowItWorks";
-// import CallToAction from "./components/CallToAction";
-// import Footer from "./components/Footer";
-
-// function App() {
-//   return (
-//     <>
-//       <NavBar />
-//       <Hero />
-//       <Features />
-//       <HowItWorks />
-//       <CallToAction />
-//       <Footer />
-//     </>
-//   );
-// }
-
-// export default App;
-
+import Landing from "./pages/Landing";
 import Builder from "./pages/Builder";
+import AppLayout from "./components/AppLayout";
+import NotFound from "./components/NotFound";
 
-function App(){
-  return(
-    <Builder/>
-  )
+import "./styles/App.css";
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/builder" element={<AppLayout><Builder /></AppLayout>} />
+      <Route path="/404" element={<AppLayout><NotFound /></AppLayout>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 }
 
-export default App 
+export default App;

@@ -2,6 +2,7 @@ import { useState } from "react";
 
 function SkillsForm({ resumeData, setResumeData }) {
   const [skill, setSkill] = useState("");
+  const [skillMessage, setSkillMessage] = useState("");
 
   // Add a skill to the resume
   const handleSubmit = (event) => {
@@ -18,9 +19,11 @@ function SkillsForm({ resumeData, setResumeData }) {
     );
 
     if (alreadyExists) {
-      alert("This skill has already been added.");
+      setSkillMessage("This skill has already been added.");
       return;
     }
+
+    setSkillMessage("");
 
     setResumeData((previousData) => ({
       ...previousData,
@@ -62,6 +65,7 @@ function SkillsForm({ resumeData, setResumeData }) {
         </div>
 
         <button type="submit">Add skill</button>
+        {skillMessage && <p className="inline-form-message" role="status">{skillMessage}</p>}
       </form>
 
       <div className="skills-preview">

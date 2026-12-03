@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function CallToAction() {
   return (
     <section className="cta-section" id="get-started">
@@ -14,9 +16,9 @@ function CallToAction() {
           bring and gives recruiters a reason to take the next step.
         </p>
 
-        <a href="#get-started" className="cta-button">
+        <Link to="/builder" className="cta-button">
           Create my resume <span aria-hidden="true">→</span>
-        </a>
+        </Link>
 
         <span className="cta-note">
           Free to start · No design experience required

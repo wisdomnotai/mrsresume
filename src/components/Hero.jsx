@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Hero() {
   return (
     <section className="hero">
@@ -17,10 +19,10 @@ function Hero() {
         </p>
 
         <div className="hero-buttons">
-          <a href="#get-started" className="hero-primary-btn">
+          <Link to="/builder" className="hero-primary-btn">
             Create your resume
             <span aria-hidden="true">&nbsp;→</span>
-          </a>
+          </Link>
 
           <a href="#how-it-works" className="hero-secondary-btn">
             See how it works

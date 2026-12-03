@@ -1,46 +1,83 @@
-
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const isLanding = location.pathname === "/";
 
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav className="navbar">
-      <a href="/" className="logo">
+    <nav className="navbar" aria-label="Main navigation">
+      <Link to="/" className="logo" onClick={closeMenu}>
         mrsresume
-      </a>
+      </Link>
 
       <div className="nav-links">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#templates">Templates</a>
+        {isLanding ? (
+          <>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <Link to="/builder">Templates</Link>
+          </>
+        ) : (
+          <>
+            <Link to="/">Home</Link>
+            <Link to="/#features">Features</Link>
+            <Link to="/#how-it-works">How it works</Link>
+          </>
+        )}
       </div>
 
-      <a href="#get-started" className="nav-cta">
-        Build my resume
-      </a>
+      <Link to="/builder" className="nav-cta">
+        Get started
+      </Link>
 
       <button
         className="menu-toggle"
-        onClick={toggleMenu}
+        type="button"
+        onClick={() => setMenuOpen((open) => !open)}
         aria-label={menuOpen ? "Close menu" : "Open menu"}
         aria-expanded={menuOpen}
       >
-        {menuOpen ? "✕" : "☰"}
+        {menuOpen ? "✕" : "☮"}
       </button>
 
       {menuOpen && (
         <div className="mobile-menu">
-          <a href="#features" onClick={toggleMenu}>Features</a>
-          <a href="#how-it-works" onClick={toggleMenu}>How it works</a>
-          <a href="#templates" onClick={toggleMenu}>Templates</a>
-          <a href="#get-started" onClick={toggleMenu}>
-            Build my resume
-          </a>
+          {isLanding ? (
+            <>
+              <a href="#features" onClick={closeMenu}>
+                Features
+              </a>
+              <a href="#how-it-works" onClick={closeMenu}>
+                How it works
+              </a>
+              <Link to="/builder" onClick={closeMenu}>
+                Templates
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link to="/" onClick={closeMenu}>
+                Home
+              </Link>
+              <Link to="/#features" onClick={closeMenu}>
+                Features
+              </Link>
+              <Link to="/#how-it-works" onClick={closeMenu}>
+                How it works
+              </Link>
+            </>
+          )}
+          <Link
+            to="/builder"
+            className="mobile-menu-cta"
+            onClick={closeMenu}
+          >
+            Get started
+          </Link>
         </div>
       )}
     </nav>

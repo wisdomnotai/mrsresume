@@ -272,6 +272,14 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .skills-preview li button { min-height: 24px; margin: 0; padding: 0 7px; border-radius: 999px; }
 .form-preview { display: none; }
+.inline-form-message {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #fff7df;
+  color: #694f00;
+  font-size: 12px;
+}
 
 .preview-container { max-width: 1120px; margin: 0 auto; padding: 0; }
 .preview-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
