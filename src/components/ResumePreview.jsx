@@ -1,3 +1,4 @@
+import "../styles/ResumePreview.css";
 
 function ResumePreview({ resumeData }) {
   const { personalInfo, education, experience, skills, projects } =

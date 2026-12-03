@@ -1,20 +1,19 @@
-
 import { useState } from "react";
 import html2pdf from "html2pdf.js";
 
-import PersonalInfoForm from "./PersonalInfoForm";
-import EducationForm from "./EducationForm";
-import ExperienceForm from "./ExperienceForm";
-import SkillsForm from "./SkillsForm";
-import ProjectsForm from "./ProjectsForm";
-import ResumePreview from "./ResumePreview";
+import PersonalInfoForm from "../components/PersonalInfoForm";
+import EducationForm from "../components/EducationForm";
+import ExperienceForm from "../components/ExperienceForm";
+import SkillsForm from "../components/SkillsForm";
+import ProjectsForm from "../components/ProjectsForm";
+import ResumePreview from "../components/ResumePreview";
 
 import "../styles/Builder.css";
+import "../styles/polished.css";
 
 function Builder() {
   const [currentStep, setCurrentStep] = useState(0);
   const [showPreview, setShowPreview] = useState(false);
-
   const [resumeData, setResumeData] = useState({
     personalInfo: {
       firstName: "",
@@ -31,27 +30,22 @@ function Builder() {
     projects: [],
   });
 
+  const [targetJobTitle, setTargetJobTitle] = useState("");
+  const [targetJobDescription, setTargetJobDescription] = useState("");
+  const [optimizedData, setOptimizedData] = useState(null);
+  const [optimizationSuggestions, setOptimizationSuggestions] = useState([]);
+  const [optimizationKeywords, setOptimizationKeywords] = useState([]);
+  const [showOptimized, setShowOptimized] = useState(false);
+  const [isOptimizing, setIsOptimizing] = useState(false);
+  const [optimizationStatus, setOptimizationStatus] = useState("");
+  const [optimizationError, setOptimizationError] = useState("");
+
   const steps = [
-    {
-      title: "Personal Information",
-      component: PersonalInfoForm,
-    },
-    {
-      title: "Education",
-      component: EducationForm,
-    },
-    {
-      title: "Work Experience",
-      component: ExperienceForm,
-    },
-    {
-      title: "Skills",
-      component: SkillsForm,
-    },
-    {
-      title: "Projects",
-      component: ProjectsForm,
-    },
+    { title: "Personal Information", component: PersonalInfoForm },
+    { title: "Education", component: EducationForm },
+    { title: "Work Experience", component: ExperienceForm },
+    { title: "Skills", component: SkillsForm },
+    { title: "Projects", component: ProjectsForm },
   ];
 
   const CurrentStepComponent = steps[currentStep].component;
@@ -68,100 +62,196 @@ function Builder() {
     }
   };
 
-  const handleSubmit = () => {
-    setShowPreview(true);
-  };
+  const handleSubmit = () => setShowPreview(true);
 
   const handleEdit = () => {
     setShowPreview(false);
     setCurrentStep(0);
   };
 
-  // DOWNLOAD RESUME AS PDF
+  const handleOptimize = async () => {
+    if (isOptimizing) return;
+
+    setIsOptimizing(true);
+    setOptimizationError("");
+    setOptimizationStatus("Optimizing your resume with AI...");
+
+    try {
+      const response = await fetch("/api/optimize-resume", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          resumeData,
+          targetJobTitle,
+          targetJobDescription,
+        }),
+      });
+
+      const payload = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        throw new Error(payload?.error || "Resume optimization failed. Please try again.");
+      }
+
+      if (!payload?.resumeData) {
+        throw new Error("The AI returned an incomplete resume. Please try again.");
+      }
+
+      setOptimizedData(payload.resumeData);
+      setOptimizationSuggestions(payload.suggestions || []);
+      setOptimizationKeywords(payload.keywords || []);
+      setShowOptimized(true);
+      setOptimizationStatus("AI optimization is ready. Review it before applying.");
+    } catch (error) {
+      setOptimizationError(error.message || "Resume optimization failed. Please try again.");
+      setOptimizationStatus("");
+    } finally {
+      setIsOptimizing(false);
+    }
+  };
+
+  const handleApplyOptimization = () => {
+    if (!optimizedData) return;
+    setResumeData(optimizedData);
+    setShowOptimized(false);
+    setOptimizationStatus("Optimized changes have been applied to your resume.");
+  };
+
+  const handleKeepOriginal = () => {
+    setShowOptimized(false);
+    setOptimizationStatus("Original resume kept. Your data was not changed.");
+  };
+
   const handleDownload = () => {
     const resume = document.getElementById("resume-to-download");
 
     if (!resume) {
-      alert("Resume not found!");
+      setOptimizationError("Resume preview not found.");
       return;
     }
 
+    const name = [resumeData.personalInfo.firstName, resumeData.personalInfo.lastName]
+      .filter(Boolean)
+      .join("-")
+      .replace(/[^a-z0-9-_]+/gi, "-")
+      .replace(/^-|-$/g, "")
+      .toLowerCase();
+
     const options = {
-      margin: 10,
-      filename: "my-resume.pdf",
-      image: {
-        type: "jpeg",
-        quality: 0.98,
-      },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-      },
-      jsPDF: {
-        unit: "mm",
-        format: "a4",
-        orientation: "portrait",
-      },
+      margin: [10, 10, 10, 10],
+      filename: `${name || "resume"}-resume.pdf`,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+      pagebreak: { mode: ["css", "legacy"] },
     };
 
     html2pdf().set(options).from(resume).save();
   };
 
+  const previewData = showOptimized && optimizedData ? optimizedData : resumeData;
+
   return (
     <div className="builder-container">
-      {!showPreview ? (
-        <>
-          <div className="builder-header">
-            <h1>Build Your Resume</h1>
-            <p>{steps[currentStep].title}</p>
+      <header className="app-shell-header">
+        <a className="app-brand" href="#top" aria-label="MrsResume builder home">
+          <span className="app-brand-mark" aria-hidden="true">M</span>
+          <span>mrsresume</span>
+        </a>
+        <span className="draft-status">Draft saved locally</span>
+      </header>
+
+      <main className="builder-main" id="top">
+        {!showPreview ? (
+          <>
+            <div className="builder-header">
+              <h1>Build your resume</h1>
+              <p>{steps[currentStep].title}</p>
+            </div>
+
+            <div className="builder-progress-wrap" aria-label={`Step ${currentStep + 1} of ${steps.length}`}>
+              {steps.map((step, index) => (
+                <div className={`progress-step ${index === currentStep ? "active" : ""} ${index < currentStep ? "complete" : ""}`} key={step.title}>
+                  <div className="progress-step-line" />
+                  <span className="progress-step-label">{step.title}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="builder-form">
+              <CurrentStepComponent resumeData={resumeData} setResumeData={setResumeData} />
+            </div>
+
+            <div className="step-navigation">
+              <button type="button" onClick={handleBack} disabled={currentStep === 0}>Back</button>
+              {currentStep < steps.length - 1 ? (
+                <button type="button" onClick={handleNext}>Save and continue</button>
+              ) : (
+                <button type="button" onClick={handleSubmit}>Generate resume</button>
+              )}
+            </div>
+          </>
+        ) : (
+          <div className="preview-container">
+            <div className="preview-title">
+              <h1>Review your resume</h1>
+            </div>
+
+            <div className="preview-actions">
+              <button type="button" onClick={handleEdit}>Edit resume</button>
+              <button type="button" onClick={handleDownload}>Download PDF</button>
+            </div>
+
+            <div className="preview-layout">
+              <aside className="ai-tools" aria-label="AI resume optimization">
+                <div className="ai-tools-heading">
+                  <div>
+                    <span className="ai-badge">AI</span>
+                    <h2>ATS Resume Optimizer</h2>
+                  </div>
+                  <button type="button" onClick={handleOptimize} disabled={isOptimizing}>
+                    {isOptimizing ? "Optimizing..." : "Optimize with AI"}
+                  </button>
+                </div>
+
+                <div className="ai-target-fields">
+                  <div className="form-group">
+                    <label htmlFor="targetJobTitle">Target job title <span>(optional)</span></label>
+                    <input id="targetJobTitle" value={targetJobTitle} onChange={(event) => setTargetJobTitle(event.target.value)} placeholder="e.g. Frontend Developer" />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="targetJobDescription">Target job description <span>(optional)</span></label>
+                    <textarea id="targetJobDescription" value={targetJobDescription} onChange={(event) => setTargetJobDescription(event.target.value)} placeholder="Paste the job description or key requirements..." rows={5} />
+                  </div>
+                </div>
+
+                {isOptimizing && <div className="ai-loading" role="status"><span className="ai-spinner" aria-hidden="true" /><span>Analyzing and rewriting your resume...</span></div>}
+                {optimizationStatus && <p className="ai-success" role="status">{optimizationStatus}</p>}
+                {optimizationError && <p className="ai-error" role="alert">{optimizationError}</p>}
+
+                {showOptimized && optimizedData && (
+                  <div className="ai-review-actions">
+                    <button type="button" className="apply-ai" onClick={handleApplyOptimization}>Apply changes</button>
+                    <button type="button" className="keep-original" onClick={handleKeepOriginal}>Keep original</button>
+                  </div>
+                )}
+
+                {(optimizationSuggestions.length > 0 || optimizationKeywords.length > 0) && (
+                  <div className="ai-results">
+                    {optimizationKeywords.length > 0 && <div><h3>Relevant keywords</h3><p>{optimizationKeywords.join(" · ")}</p></div>}
+                    {optimizationSuggestions.length > 0 && <div><h3>Manual improvements</h3><ul>{optimizationSuggestions.map((suggestion, index) => <li key={index}>{suggestion}</li>)}</ul></div>}
+                  </div>
+                )}
+              </aside>
+
+              <div className="resume-preview-column">
+                {showOptimized && <div className="optimization-banner">Previewing AI version — apply changes only if you're happy with it.</div>}
+                <ResumePreview resumeData={previewData} />
+              </div>
+            </div>
           </div>
-
-          <div className="builder-progress">
-            Step {currentStep + 1} of {steps.length}
-          </div>
-
-          <div className="builder-form">
-            <CurrentStepComponent
-              resumeData={resumeData}
-              setResumeData={setResumeData}
-            />
-          </div>
-
-          <div className="step-navigation">
-            <button
-              type="button"
-              onClick={handleBack}
-              disabled={currentStep === 0}
-            >
-              Back
-            </button>
-
-            {currentStep < steps.length - 1 ? (
-              <button type="button" onClick={handleNext}>
-                Next
-              </button>
-            ) : (
-              <button type="button" onClick={handleSubmit}>
-                Generate CV
-              </button>
-            )}
-          </div>
-        </>
-      ) : (
-        <div className="preview-container">
-          <div className="preview-actions">
-            <button type="button" onClick={handleEdit}>
-              Edit Resume
-            </button>
-
-            <button type="button" onClick={handleDownload}>
-              Download PDF
-            </button>
-          </div>
-
-          <ResumePreview resumeData={resumeData} />
-        </div>
-      )}
+        )}
+      </main>
     </div>
   );
 }

@@ -1,4 +1,3 @@
-
 function PersonalInfoForm({ resumeData, setResumeData }) {
   // Get personal information from the parent component
   const formData = resumeData.personalInfo;
@@ -19,8 +18,6 @@ function PersonalInfoForm({ resumeData, setResumeData }) {
   // Handle form submission
   const handleSubmit = (event) => {
     event.preventDefault();
-
-    console.log("Personal information:", formData);
   };
 
   return (
