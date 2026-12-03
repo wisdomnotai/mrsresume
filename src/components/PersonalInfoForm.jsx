@@ -114,8 +114,6 @@ function PersonalInfoForm({ resumeData, setResumeData }) {
             onChange={handleChange}
           />
         </div>
-
-        <button type="submit">Continue</button>
       </form>
 
       <div className="form-preview">

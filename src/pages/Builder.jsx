@@ -127,25 +127,26 @@ function Builder() {
           {steps[currentStep].component}
 
           {/* Navigation */}
-          <div className="step-navigation">
-            <button
-              type="button"
-              onClick={handleBack}
-              disabled={currentStep === 0}
-            >
-              Back
-            </button>
+          {/* Navigation */}
+<div className="step-navigation">
+  <button
+    type="button"
+    onClick={handleBack}
+    disabled={currentStep === 0}
+  >
+    Back
+  </button>
 
-            {currentStep < steps.length - 1 ? (
-              <button type="button" onClick={handleNext}>
-                Next
-              </button>
-            ) : (
-              <button type="button" onClick={handleSubmit}>
-                Generate Resume
-              </button>
-            )}
-          </div>
+  {currentStep < steps.length - 1 ? (
+    <button type="button" onClick={handleNext}>
+      Next
+    </button>
+  ) : (
+    <button type="button" onClick={handleSubmit}>
+      Generate CV
+    </button>
+  )}
+</div>
         </>
       ) : (
         <>
