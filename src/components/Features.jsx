@@ -1,3 +1,4 @@
+import featureCards from "../assets/feature-cards.svg";
 
 function Features() {
   return (
@@ -6,49 +7,46 @@ function Features() {
         <span className="section-label">WHY MRSRESUME?</span>
 
         <h2>
-          Everything you need to create a
-          <span> standout resume.</span>
+          A stronger resume, <span>without the guesswork.</span>
         </h2>
 
         <p>
-          From your first draft to your final download,
-          we've made the process simple.
+          Everything you need to shape, refine, and export a polished
+          resume for your next application.
         </p>
       </div>
 
       <div className="features-grid">
         <div className="feature-card">
-          <div className="feature-icon">✦</div>
-
+          <div className="feature-icon" aria-hidden="true">AI</div>
           <h3>AI-powered writing</h3>
-
           <p>
-            Turn your experience into compelling resume
-            content with help from AI.
+            Transform your experience into concise, compelling content
+            tailored to the role you want.
           </p>
         </div>
 
         <div className="feature-card">
-          <div className="feature-icon">▤</div>
-
+          <div className="feature-icon" aria-hidden="true">Aa</div>
           <h3>Professional templates</h3>
-
           <p>
-            Present your experience with clean,
-            modern layouts designed to stand out.
+            Choose from carefully balanced layouts that keep your
+            achievements easy to scan.
           </p>
         </div>
 
         <div className="feature-card">
-          <div className="feature-icon">↓</div>
-
+          <div className="feature-icon" aria-hidden="true">↓</div>
           <h3>Ready-to-download PDF</h3>
-
           <p>
-            Preview your finished resume and download
-            a polished PDF whenever you're ready.
+            Preview every section, make final edits, and export a clean,
+            applicant-tracking-friendly PDF.
           </p>
         </div>
+      </div>
+
+      <div className="feature-showcase">
+        <img src={featureCards} alt="Resume writing, templates, and PDF export" />
       </div>
     </section>
   );

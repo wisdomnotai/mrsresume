@@ -1,3 +1,4 @@
+import processSteps from "../assets/process-steps.svg";
 
 function HowItWorks() {
   return (
@@ -6,13 +7,12 @@ function HowItWorks() {
         <span className="section-label">THREE SIMPLE STEPS</span>
 
         <h2>
-          Your next resume is just
-          <span> three steps away.</span>
+          From experience to finished in <span>three steps.</span>
         </h2>
 
         <p>
-          No complicated forms. No design skills required.
-          Just tell us your story.
+          A focused process that captures the details that matter and
+          turns them into clear, recruiter-ready content.
         </p>
       </div>
 
@@ -49,6 +49,10 @@ function HowItWorks() {
             download your finished PDF.
           </p>
         </div>
+      </div>
+
+      <div className="process-showcase">
+        <img src={processSteps} alt="Resume creation process from details to PDF" />
       </div>
     </section>
   );

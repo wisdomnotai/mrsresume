@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" fill="none">
+  <rect width="820" height="270" rx="16" fill="#F7F9F8"/>
+  <path d="M174 135h472" stroke="#CCD6D1" stroke-width="2" stroke-dasharray="6 8"/>
+  <circle cx="174" cy="135" r="50" fill="#173D36"/><circle cx="410" cy="135" r="50" fill="#C8FF68"/><circle cx="646" cy="135" r="50" fill="#F3F5F2" stroke="#CCD6D1"/>
+  <text x="174" y="143" fill="white" font-family="Georgia" font-size="28" text-anchor="middle">01</text><text x="410" y="143" fill="#173D36" font-family="Georgia" font-size="28" text-anchor="middle">02</text><text x="646" y="143" fill="#173D36" font-family="Georgia" font-size="28" text-anchor="middle">03</text>
+  <text x="174" y="215" fill="#173D36" font-family="Arial" font-size="12" text-anchor="middle" font-weight="700">ADD DETAILS</text><text x="410" y="215" fill="#173D36" font-family="Arial" font-size="12" text-anchor="middle" font-weight="700">REFINE WITH AI</text><text x="646" y="215" fill="#173D36" font-family="Arial" font-size="12" text-anchor="middle" font-weight="700">EXPORT PDF</text>
+</svg>

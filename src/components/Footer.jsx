@@ -1,11 +1,9 @@
-
 function Footer() {
   return (
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-brand">
           <a href="/" className="logo">
-            <span className="logo-icon">m</span>
             mrsresume
           </a>
 
