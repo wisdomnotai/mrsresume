@@ -12,6 +12,7 @@ import "../styles/Builder.css";
 
 function Builder() {
   const [currentStep, setCurrentStep] = useState(0);
+  const [showPreview, setShowPreview] = useState(false);
 
   const [resumeData, setResumeData] = useState({
     personalInfo: {
@@ -89,52 +90,72 @@ function Builder() {
     }
   };
 
+  const handleSubmit = () => {
+    setShowPreview(true);
+  };
+
+  const handleEdit = () => {
+    setShowPreview(false);
+    setCurrentStep(0);
+  };
+
   return (
     <main className="builder">
       <h1>Build your resume</h1>
 
-      {/* Progress indicator */}
-      <div className="progress-container">
-        <p>
-          Step {currentStep + 1} of {steps.length}
-        </p>
+      {!showPreview ? (
+        <>
+          {/* Progress indicator */}
+          <div className="progress-container">
+            <p>
+              Step {currentStep + 1} of {steps.length}
+            </p>
 
-        <div className="progress-bar">
-          <div
-            className="progress-fill"
-            style={{
-              width: `${((currentStep + 1) / steps.length) * 100}%`,
-            }}
-          ></div>
-        </div>
-      </div>
+            <div className="progress-bar">
+              <div
+                className="progress-fill"
+                style={{
+                  width: `${((currentStep + 1) / steps.length) * 100}%`,
+                }}
+              ></div>
+            </div>
+          </div>
 
-      {/* Current form */}
-      <h2>{steps[currentStep].title}</h2>
+          {/* Current form */}
+          <h2>{steps[currentStep].title}</h2>
 
-      {steps[currentStep].component}
+          {steps[currentStep].component}
 
-      {/* Navigation */}
-      <div className="step-navigation">
-        <button
-          type="button"
-          onClick={handleBack}
-          disabled={currentStep === 0}
-        >
-          Back
-        </button>
+          {/* Navigation */}
+          <div className="step-navigation">
+            <button
+              type="button"
+              onClick={handleBack}
+              disabled={currentStep === 0}
+            >
+              Back
+            </button>
 
-        <button
-          type="button"
-          onClick={handleNext}
-          disabled={currentStep === steps.length - 1}
-        >
-          Next
-        </button>
-      </div>
+            {currentStep < steps.length - 1 ? (
+              <button type="button" onClick={handleNext}>
+                Next
+              </button>
+            ) : (
+              <button type="button" onClick={handleSubmit}>
+                Generate Resume
+              </button>
+            )}
+          </div>
+        </>
+      ) : (
+        <>
+          <ResumePreview resumeData={resumeData} />
 
-      {/* Resume preview */}
-      <ResumePreview resumeData={resumeData} />
+          <button type="button" onClick={handleEdit}>
+            Edit Resume
+          </button>
+        </>
+      )}
     </main>
   );
 }
