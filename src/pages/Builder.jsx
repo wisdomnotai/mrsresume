@@ -4,6 +4,7 @@ import PersonalInfoForm from "../components/PersonalInfoForm";
 import EducationForm from "../components/EducationForm";
 import ExperienceForm from "../components/ExperienceForm";
 import SkillsForm from "../components/SkillsForm";
+import ProjectsForm from "../components/ProjectsForm";
 
 function Builder() {
   const [resumeData, setResumeData] = useState({
@@ -19,6 +20,7 @@ function Builder() {
     education: [],
     experience: [],
     skills: [],
+    projects: [],
   });
 
   return (
@@ -43,6 +45,10 @@ function Builder() {
     resumeData={resumeData}
     setResumeData={setResumeData}
     />
+    <ProjectsForm
+  resumeData={resumeData}
+  setResumeData={setResumeData}
+/>
     </main>
   );
 }
