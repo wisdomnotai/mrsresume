@@ -5,6 +5,7 @@ import EducationForm from "../components/EducationForm";
 import ExperienceForm from "../components/ExperienceForm";
 import SkillsForm from "../components/SkillsForm";
 import ProjectsForm from "../components/ProjectsForm";
+import "../styles/Builder.css";
 
 function Builder() {
   const [resumeData, setResumeData] = useState({
