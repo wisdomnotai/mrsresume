@@ -1,12 +1,13 @@
 
 import { useState } from "react";
+import html2pdf from "html2pdf.js";
 
-import PersonalInfoForm from "../components/PersonalInfoForm";
-import EducationForm from "../components/EducationForm";
-import ExperienceForm from "../components/ExperienceForm";
-import SkillsForm from "../components/SkillsForm";
-import ProjectsForm from "../components/ProjectsForm";
-import ResumePreview from "../components/ResumePreview";
+import PersonalInfoForm from "./PersonalInfoForm";
+import EducationForm from "./EducationForm";
+import ExperienceForm from "./ExperienceForm";
+import SkillsForm from "./SkillsForm";
+import ProjectsForm from "./ProjectsForm";
+import ResumePreview from "./ResumePreview";
 
 import "../styles/Builder.css";
 
@@ -33,50 +34,27 @@ function Builder() {
   const steps = [
     {
       title: "Personal Information",
-      component: (
-        <PersonalInfoForm
-          resumeData={resumeData}
-          setResumeData={setResumeData}
-        />
-      ),
+      component: PersonalInfoForm,
     },
     {
       title: "Education",
-      component: (
-        <EducationForm
-          resumeData={resumeData}
-          setResumeData={setResumeData}
-        />
-      ),
+      component: EducationForm,
     },
     {
       title: "Work Experience",
-      component: (
-        <ExperienceForm
-          resumeData={resumeData}
-          setResumeData={setResumeData}
-        />
-      ),
+      component: ExperienceForm,
     },
     {
       title: "Skills",
-      component: (
-        <SkillsForm
-          resumeData={resumeData}
-          setResumeData={setResumeData}
-        />
-      ),
+      component: SkillsForm,
     },
     {
       title: "Projects",
-      component: (
-        <ProjectsForm
-          resumeData={resumeData}
-          setResumeData={setResumeData}
-        />
-      ),
+      component: ProjectsForm,
     },
   ];
+
+  const CurrentStepComponent = steps[currentStep].component;
 
   const handleNext = () => {
     if (currentStep < steps.length - 1) {
@@ -99,65 +77,92 @@ function Builder() {
     setCurrentStep(0);
   };
 
-  return (
-    <main className="builder">
-      <h1>Build your resume</h1>
+  // DOWNLOAD RESUME AS PDF
+  const handleDownload = () => {
+    const resume = document.getElementById("resume-to-download");
 
+    if (!resume) {
+      alert("Resume not found!");
+      return;
+    }
+
+    const options = {
+      margin: 10,
+      filename: "my-resume.pdf",
+      image: {
+        type: "jpeg",
+        quality: 0.98,
+      },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+      },
+      jsPDF: {
+        unit: "mm",
+        format: "a4",
+        orientation: "portrait",
+      },
+    };
+
+    html2pdf().set(options).from(resume).save();
+  };
+
+  return (
+    <div className="builder-container">
       {!showPreview ? (
         <>
-          {/* Progress indicator */}
-          <div className="progress-container">
-            <p>
-              Step {currentStep + 1} of {steps.length}
-            </p>
-
-            <div className="progress-bar">
-              <div
-                className="progress-fill"
-                style={{
-                  width: `${((currentStep + 1) / steps.length) * 100}%`,
-                }}
-              ></div>
-            </div>
+          <div className="builder-header">
+            <h1>Build Your Resume</h1>
+            <p>{steps[currentStep].title}</p>
           </div>
 
-          {/* Current form */}
-          <h2>{steps[currentStep].title}</h2>
+          <div className="builder-progress">
+            Step {currentStep + 1} of {steps.length}
+          </div>
 
-          {steps[currentStep].component}
+          <div className="builder-form">
+            <CurrentStepComponent
+              resumeData={resumeData}
+              setResumeData={setResumeData}
+            />
+          </div>
 
-          {/* Navigation */}
-          {/* Navigation */}
-<div className="step-navigation">
-  <button
-    type="button"
-    onClick={handleBack}
-    disabled={currentStep === 0}
-  >
-    Back
-  </button>
+          <div className="step-navigation">
+            <button
+              type="button"
+              onClick={handleBack}
+              disabled={currentStep === 0}
+            >
+              Back
+            </button>
 
-  {currentStep < steps.length - 1 ? (
-    <button type="button" onClick={handleNext}>
-      Next
-    </button>
-  ) : (
-    <button type="button" onClick={handleSubmit}>
-      Generate CV
-    </button>
-  )}
-</div>
+            {currentStep < steps.length - 1 ? (
+              <button type="button" onClick={handleNext}>
+                Next
+              </button>
+            ) : (
+              <button type="button" onClick={handleSubmit}>
+                Generate CV
+              </button>
+            )}
+          </div>
         </>
       ) : (
-        <>
-          <ResumePreview resumeData={resumeData} />
+        <div className="preview-container">
+          <div className="preview-actions">
+            <button type="button" onClick={handleEdit}>
+              Edit Resume
+            </button>
 
-          <button type="button" onClick={handleEdit}>
-            Edit Resume
-          </button>
-        </>
+            <button type="button" onClick={handleDownload}>
+              Download PDF
+            </button>
+          </div>
+
+          <ResumePreview resumeData={resumeData} />
+        </div>
       )}
-    </main>
+    </div>
   );
 }
 

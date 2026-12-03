@@ -20,8 +20,7 @@ function ResumePreview({ resumeData }) {
   };
 
   return (
-    <article className="resume-preview">
-
+    <article className="resume-preview" id="resume-to-download">
       {/* HEADER */}
       <header className="resume-header">
         <h1>{fullName || "Your Name"}</h1>
@@ -46,11 +45,13 @@ function ResumePreview({ resumeData }) {
           )}
 
           {personalInfo.linkedin && (
-            <a href={
-              personalInfo.linkedin.startsWith("http")
-                ? personalInfo.linkedin
-                : `https://${personalInfo.linkedin}`
-            }>
+            <a
+              href={
+                personalInfo.linkedin.startsWith("http")
+                  ? personalInfo.linkedin
+                  : `https://${personalInfo.linkedin}`
+              }
+            >
               LinkedIn
             </a>
           )}
@@ -158,7 +159,6 @@ function ResumePreview({ resumeData }) {
           ))}
         </section>
       )}
-
     </article>
   );
 }
