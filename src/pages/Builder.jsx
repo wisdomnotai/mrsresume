@@ -3,6 +3,7 @@ import { useState } from "react";
 import PersonalInfoForm from "../components/PersonalInfoForm";
 import EducationForm from "../components/EducationForm";
 import ExperienceForm from "../components/ExperienceForm";
+import SkillsForm from "../components/SkillsForm";
 
 function Builder() {
   const [resumeData, setResumeData] = useState({
@@ -17,6 +18,7 @@ function Builder() {
     },
     education: [],
     experience: [],
+    skills: [],
   });
 
   return (
@@ -37,6 +39,10 @@ function Builder() {
         resumeData={resumeData}
         setResumeData={setResumeData}
       />
+      <SkillsForm
+    resumeData={resumeData}
+    setResumeData={setResumeData}
+    />
     </main>
   );
 }
