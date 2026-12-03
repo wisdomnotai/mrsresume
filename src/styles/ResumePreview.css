@@ -1,9 +1,9 @@
 .resume-preview {
   width: 100%;
   max-width: 794px;
-  min-height: 1123px;
-  margin: 30px auto;
-  padding: 55px 60px;
+  padding: 28px 20px;
+  min-height: auto;
+  margin: 15px auto;
 
   box-sizing: border-box;
   background: #fff;

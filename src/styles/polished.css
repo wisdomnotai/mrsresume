@@ -369,8 +369,14 @@ button,
 
   .preview-layout { display: flex; flex-direction: column-reverse; }
   .ai-tools { width: 100%; }
-  .resume-preview-column { width: 100%; overflow-x: auto; }
-  .resume-preview { width: 794px; max-width: none; transform: scale(calc((100vw - 32px) / 794)); transform-origin: top left; margin-bottom: calc(-1123px + (1123px * ((100vw - 32px) / 794))); }
+  .resume-preview-column { width: 100%; overflow-x: hidden; }
+  .resume-preview {
+    width: 100%;
+    max-width: 794px;
+    min-height: auto;
+    margin: 16px auto;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
