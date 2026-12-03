@@ -1,5 +1,3 @@
-import resumeDashboard from "../assets/resume-dashboard.svg";
-
 function Hero() {
   return (
     <section className="hero">
@@ -36,7 +34,7 @@ function Hero() {
       </div>
 
       <div className="hero-visual">
-        <img className="hero-dashboard" src={resumeDashboard} alt="Example resume dashboard" />
+        <img className="hero-dashboard" src="/src/assets/resume-dashboard.svg" alt="Example resume dashboard" />
       </div>
     </section>
   );
