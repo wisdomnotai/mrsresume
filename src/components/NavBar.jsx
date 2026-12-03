@@ -1,24 +1,23 @@
-function ListItem(props) {
-  return <li>{props.animal}</li>
-}
 
-function List(props) {
+function Navbar() {
   return (
-    <ul>
-      {props.animals.map((animal) => {
-        return <ListItem key={animal} animal={animal} />;
-      })}
-    </ul>
+    <nav className="navbar">
+      <a href="/" className="logo">
+        <span className="logo-icon">m</span>
+        mrsresume
+      </a>
+
+      <div className="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#templates">Templates</a>
+      </div>
+
+      <a href="#get-started" className="nav-cta">
+        Build my resume
+      </a>
+    </nav>
   );
 }
 
-function App() {
-  const animals = ["Lion", "Cow", "Snake", "Lizard"];
-
-  return (
-    <div>
-      <h1>Animals: </h1>
-      <List animals={animals} />
-    </div>
-  );
-}
+export default Navbar;
