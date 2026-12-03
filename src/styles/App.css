@@ -342,3 +342,52 @@
   font-size: 14px;
   line-height: 1.8;
 }
+
+/* How It Works Section */
+
+.how-it-works {
+  padding: 100px 7%;
+  background-color: #f7faf8;
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.step-card {
+  background-color: #ffffff;
+  padding: 32px;
+  border: 1px solid #edf0ee;
+  border-radius: 14px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #e6f7ee;
+  color: #075e54;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.step-card h3 {
+  color: #172321;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  color: #68736f;
+  font-size: 14px;
+  line-height: 1.8;
+}
+

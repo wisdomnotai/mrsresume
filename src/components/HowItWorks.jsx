@@ -1,0 +1,57 @@
+
+function HowItWorks() {
+  return (
+    <section className="how-it-works" id="how-it-works">
+      <div className="section-heading">
+        <span className="section-label">THREE SIMPLE STEPS</span>
+
+        <h2>
+          Your next resume is just
+          <span> three steps away.</span>
+        </h2>
+
+        <p>
+          No complicated forms. No design skills required.
+          Just tell us your story.
+        </p>
+      </div>
+
+      <div className="steps-container">
+        <div className="step-card">
+          <div className="step-number">01</div>
+
+          <h3>Share your details</h3>
+
+          <p>
+            Answer a few guided questions about your
+            background, education, skills and experience.
+          </p>
+        </div>
+
+        <div className="step-card">
+          <div className="step-number">02</div>
+
+          <h3>Let AI help you</h3>
+
+          <p>
+            Get help turning your information into
+            clear, professional resume content.
+          </p>
+        </div>
+
+        <div className="step-card">
+          <div className="step-number">03</div>
+
+          <h3>Preview and download</h3>
+
+          <p>
+            Review your resume, make adjustments and
+            download your finished PDF.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default HowItWorks;
