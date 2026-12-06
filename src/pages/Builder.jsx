@@ -126,10 +126,14 @@ function Builder() {
     setOptimizationError("");
     setOptimizationStatus("Optimizing your resume with AI...");
 
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 60000);
+
     try {
       const response = await fetch("/api/optimize-resume", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           resumeData,
           targetJobTitle,
@@ -153,10 +157,15 @@ function Builder() {
       setShowOptimized(true);
       setOptimizationStatus("AI optimization is ready. Review it before applying.");
     } catch (error) {
-      setOptimizationError(error.message || "Resume optimization failed. Please try again.");
+      if (error?.name === "AbortError") {
+        setOptimizationError("The AI request timed out. Please try again.");
+      } else {
+        setOptimizationError(error.message || "Resume optimization failed. Please try again.");
+      }
       setOptimizationStatus("");
     } finally {
       setIsOptimizing(false);
+      window.clearTimeout(timeout);
     }
   };
 

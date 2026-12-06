@@ -11,7 +11,7 @@ function Hero() {
         </span>
 
         <h1>
-          Make your résumé impossible to <span>ignore,</span>
+          Make your résumé impossible to <span>ignore.</span>
         </h1>
 
         <p>

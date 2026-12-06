@@ -1,5 +1,3 @@
-import { createGroq } from "@ai-sdk/groq";
-import { generateText, Output } from "ai";
 import { z } from "zod";
 
 export const config = { api: { bodyParser: true } };
@@ -96,8 +94,6 @@ export default async function handler(request, response) {
 
   const { resumeData, targetJobTitle, targetJobDescription } = parsed.data;
 
-  const groq = createGroq({ apiKey: process.env.GROQ_API_KEY });
-
   const prompt = `You are an ATS-focused resume editor.
 
 Use only the supplied facts. Never invent employment history, degrees, qualifications, companies, dates, certifications, metrics, achievements, skills, or identity details.
@@ -113,35 +109,120 @@ ${JSON.stringify(resumeData)}
 
 Return the complete resumeData using the same structure and fields. Improve text only. Keep array lengths and entries unchanged unless text is empty. Return useful manual suggestions and keywords. Do not include private commentary or markdown.`;
 
-  try {
-    const result = await generateText({
-      model: groq("llama-3.3-70b-versatile"),
-      output: Output.object({
-        name: "ResumeOptimization",
-        description: "An optimized ATS resume and improvement suggestions",
-        schema: outputSchema,
-      }),
-      prompt,
-      temperature: 0.2,
-    });
+  const models = [
+    process.env.GROQ_MODEL,
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+  ].filter((model, index, models) => model && models.indexOf(model) === index);
 
-    return sendJson(response, 200, result.output);
-  } catch (error) {
-    const message = String(error?.message || error?.cause?.message || "").toLowerCase();
-    const status = error?.statusCode || error?.status;
+  let lastError = null;
 
-    if (status === 429 || message.includes("rate limit") || message.includes("too many requests")) {
-      return sendJson(response, 429, { error: "AI service rate limit reached. Please wait and try again." });
+  for (const model of models) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 45000);
+
+    try {
+      const providerResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.2,
+          response_format: { type: "json_object" },
+          messages: [
+            {
+              role: "system",
+              content: "You are an ATS-focused resume editor. Return only valid JSON matching the requested schema. Never invent facts or identity details.",
+            },
+            { role: "user", content: prompt },
+          ],
+        }),
+        signal: controller.signal,
+      });
+
+      const raw = await providerResponse.text();
+      let providerPayload;
+
+      try {
+        providerPayload = JSON.parse(raw);
+      } catch {
+        throw new Error(`Groq returned malformed JSON (HTTP ${providerResponse.status}).`);
+      }
+
+      if (!providerResponse.ok) {
+        const providerMessage = providerPayload?.error?.message || providerPayload?.error || "AI provider request failed.";
+        const providerError = new Error(String(providerMessage));
+        providerError.status = providerResponse.status;
+        throw providerError;
+      }
+
+      const content = providerPayload?.choices?.[0]?.message?.content;
+      if (!content || typeof content !== "string") {
+        throw new Error("Groq returned no resume content.");
+      }
+
+      let generated;
+      try {
+        generated = JSON.parse(content);
+      } catch {
+        throw new Error("The AI returned malformed resume JSON.");
+      }
+
+      const validated = outputSchema.safeParse(generated);
+      if (!validated.success) {
+        throw new Error("The AI response did not match the resume schema.");
+      }
+
+      return sendJson(response, 200, validated.data);
+    } catch (error) {
+      lastError = error;
+
+      const message = String(error?.message || "").toLowerCase();
+      const status = error?.status || error?.statusCode;
+
+      if (status === 401 || status === 403) {
+        return sendJson(response, 502, { error: "AI provider authentication failed. Check the GROQ_API_KEY server configuration." });
+      }
+
+      if (status === 429) {
+        return sendJson(response, 429, { error: "AI service rate limit reached. Please wait and try again." });
+      }
+
+      if (controller.signal.aborted) {
+        return sendJson(response, 504, { error: "The AI service took too long to respond. Please try again." });
+      }
+
+      if (
+        status === 400 ||
+        status === 404 ||
+        status === 405 ||
+        status === 422 ||
+        message.includes("malformed") ||
+        message.includes("schema") ||
+        message.includes("no resume content") ||
+        (message.includes("model") && (
+          message.includes("decommissioned") ||
+          message.includes("does not exist") ||
+          message.includes("not found") ||
+          message.includes("not available")
+        ))
+      ) {
+        continue;
+      }
+
+      continue;
+    } finally {
+      clearTimeout(timeout);
     }
-
-    if (status === 401 || status === 403 || message.includes("invalid api key") || message.includes("unauthorized")) {
-      return sendJson(response, 502, { error: "AI provider authentication failed. Check the GROQ_API_KEY server configuration." });
-    }
-
-    if (message.includes("network") || message.includes("fetch failed") || message.includes("timeout")) {
-      return sendJson(response, 502, { error: "Could not reach the AI provider. Please try again." });
-    }
-
-    return sendJson(response, 502, { error: "Resume optimization failed. Please try again." });
   }
+
+  const finalMessage = String(lastError?.message || "").toLowerCase();
+  if (finalMessage.includes("network") || finalMessage.includes("fetch failed") || finalMessage.includes("timeout")) {
+    return sendJson(response, 502, { error: "Could not reach the AI provider. Please try again." });
+  }
+
+  return sendJson(response, 502, { error: "Resume optimization failed. The provider returned an unusable response." });
 }
