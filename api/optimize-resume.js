@@ -14,6 +14,9 @@ const resumeSchema = z.object({
     phone: text,
     location: text,
     linkedin: text,
+    x: text.optional().default(""),
+    instagram: text.optional().default(""),
+    github: text.optional().default(""),
   }),
   education: z.array(z.object({
     school: text,

@@ -17,7 +17,18 @@ function Builder() {
   const [resumeData, setResumeData] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("mrsresume-draft"));
-      if (saved?.personalInfo && Array.isArray(saved.education) && Array.isArray(saved.experience) && Array.isArray(saved.skills) && Array.isArray(saved.projects)) return saved;
+      if (saved?.personalInfo && Array.isArray(saved.education) && Array.isArray(saved.experience) && Array.isArray(saved.skills) && Array.isArray(saved.projects)) {
+        return {
+          ...saved,
+          personalInfo: {
+            linkedin: "",
+            x: "",
+            instagram: "",
+            github: "",
+            ...saved.personalInfo,
+          },
+        };
+      }
     } catch {
       // Ignore invalid saved drafts.
     }
@@ -30,6 +41,9 @@ function Builder() {
         phone: "",
         location: "",
         linkedin: "",
+        x: "",
+        instagram: "",
+        github: "",
       },
       education: [],
       experience: [],

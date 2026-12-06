@@ -52,8 +52,40 @@ function ResumePreview({ resumeData }) {
                   ? personalInfo.linkedin
                   : `https://${personalInfo.linkedin}`
               }
+              target="_blank"
+              rel="noopener noreferrer"
             >
               LinkedIn
+            </a>
+          )}
+
+          {personalInfo.x && (
+            <a
+              href={personalInfo.x.startsWith("http") ? personalInfo.x : `https://${personalInfo.x}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              X
+            </a>
+          )}
+
+          {personalInfo.instagram && (
+            <a
+              href={personalInfo.instagram.startsWith("http") ? personalInfo.instagram : `https://${personalInfo.instagram}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+          )}
+
+          {personalInfo.github && (
+            <a
+              href={personalInfo.github.startsWith("http") ? personalInfo.github : `https://${personalInfo.github}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
             </a>
           )}
         </div>

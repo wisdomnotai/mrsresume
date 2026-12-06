@@ -111,6 +111,42 @@ function PersonalInfoForm({ resumeData, setResumeData }) {
             onChange={handleChange}
           />
         </div>
+
+        <div className="form-group">
+          <label htmlFor="x">X URL <span>(optional)</span></label>
+          <input
+            type="url"
+            id="x"
+            name="x"
+            placeholder="https://x.com/your-username"
+            value={formData.x || ""}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="instagram">Instagram URL <span>(optional)</span></label>
+          <input
+            type="url"
+            id="instagram"
+            name="instagram"
+            placeholder="https://instagram.com/your-username"
+            value={formData.instagram || ""}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="github">GitHub URL <span>(optional)</span></label>
+          <input
+            type="url"
+            id="github"
+            name="github"
+            placeholder="https://github.com/your-username"
+            value={formData.github || ""}
+            onChange={handleChange}
+          />
+        </div>
       </form>
 
       <div className="form-preview">
