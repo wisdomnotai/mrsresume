@@ -145,8 +145,8 @@ section {
 /* Mobile hamburger */
 
 .menu-toggle {
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
 
   display: flex;
   align-items: center;
@@ -169,9 +169,9 @@ section {
 }
 
 .menu-toggle svg {
-  width: 28px;
-  height: 28px;
-  stroke-width: 2.6;
+  width: 34px;
+  height: 34px;
+  stroke-width: 2.8;
 }
 
 /* Mobile dropdown */

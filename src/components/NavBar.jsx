@@ -42,7 +42,7 @@ function Navbar() {
         aria-label={menuOpen ? "Close menu" : "Open menu"}
         aria-expanded={menuOpen}
       >
-        {menuOpen ? <X size={28} strokeWidth={2.6} /> : <Menu size={28} strokeWidth={2.6} />}
+        {menuOpen ? <X size={34} strokeWidth={2.8} /> : <Menu size={34} strokeWidth={2.8} />}
       </button>
 
       {menuOpen && (
