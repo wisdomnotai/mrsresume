@@ -99,7 +99,7 @@ function EducationForm({ resumeData, setResumeData }) {
     <div className="education-form">
       <div className="form-heading">
         <h2>Education</h2>
-        <p>Add your educational background.</p>
+        <p>Show the learning that shaped you—degrees, diplomas, and all.</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
@@ -177,7 +177,7 @@ function EducationForm({ resumeData, setResumeData }) {
         <h3>Added education</h3>
 
         {resumeData.education.length === 0 ? (
-          <p>No education added yet.</p>
+          <p>No education added yet. Your learning story starts here.</p>
         ) : (
           resumeData.education.map((item, index) => (
             <div key={index}>

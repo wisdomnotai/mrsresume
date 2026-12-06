@@ -10,8 +10,8 @@ function Footer() {
           </Link>
 
           <p>
-            Helping you turn your experience into
-            opportunities, one resume at a time.
+            Turning impressive experience into irresistible first impressions,
+            one thoughtfully written résumé at a time.
           </p>
         </div>
 

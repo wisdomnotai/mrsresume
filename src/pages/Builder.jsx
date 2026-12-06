@@ -229,7 +229,7 @@ function Builder() {
         {!showPreview ? (
           <>
             <div className="builder-header">
-              <h1>Build your resume</h1>
+              <h1>Build a résumé worth opening</h1>
               <p>{steps[currentStep].title}</p>
             </div>
 
@@ -266,7 +266,7 @@ function Builder() {
         ) : (
           <div className="preview-container">
             <div className="preview-title">
-              <h1>Review your resume</h1>
+              <h1>Give it one magnificent final look</h1>
             </div>
 
             <div className="preview-actions">

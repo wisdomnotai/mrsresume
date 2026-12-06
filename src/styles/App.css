@@ -168,6 +168,12 @@ section {
   background: var(--mint-soft);
 }
 
+.menu-toggle svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.6;
+}
+
 /* Mobile dropdown */
 
 .mobile-menu {

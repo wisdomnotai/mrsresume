@@ -8,12 +8,12 @@ function Features() {
         <span className="section-label">WHY MRSRESUME?</span>
 
         <h2>
-          A stronger resume, <span>without the guesswork.</span>
+          Your best work, <span>wearing its finest suit.</span>
         </h2>
 
         <p>
-          Everything you need to shape, refine, and export a polished
-          resume for your next application.
+          Less second-guessing. Less recycled résumé language. Just a clear,
+          confident story that makes recruiters want to keep reading.
         </p>
       </div>
 
@@ -22,10 +22,10 @@ function Features() {
           <div className="feature-icon" aria-hidden="true">
             <WandSparkles />
           </div>
-          <h3>AI-powered writing</h3>
+          <h3>AI with excellent taste</h3>
           <p>
-            Transform your experience into concise, compelling content
-            tailored to the role you want.
+            Turns your experience into sharp, meaningful writing—tailored to
+            the role, with none of the robotic résumé clichés.
           </p>
         </div>
 
@@ -33,10 +33,10 @@ function Features() {
           <div className="feature-icon" aria-hidden="true">
             <LayoutTemplate />
           </div>
-          <h3>Professional templates</h3>
+          <h3>Layouts that know the assignment</h3>
           <p>
-            Choose from carefully balanced layouts that keep your
-            achievements easy to scan.
+            Clean hierarchy, effortless scanning, and just enough style to
+            feel memorable—never loud enough to feel desperate.
           </p>
         </div>
 
@@ -44,10 +44,10 @@ function Features() {
           <div className="feature-icon" aria-hidden="true">
             <Download />
           </div>
-          <h3>Ready-to-download PDF</h3>
+          <h3>One click from ready to sent</h3>
           <p>
-            Preview every section, make final edits, and export a clean,
-            applicant-tracking-friendly PDF.
+            Review every detail, perfect the finish, and export a crisp PDF
+            made for real applications and serious opportunity.
           </p>
         </div>
       </div>

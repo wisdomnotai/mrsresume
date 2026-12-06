@@ -68,7 +68,7 @@ function ExperienceForm({ resumeData, setResumeData }) {
     <section className="experience-form">
       <div className="form-heading">
         <h2>Work Experience</h2>
-        <p>Tell us about your previous and current roles.</p>
+        <p>Tell the story behind the job title. The impact is the interesting part.</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>

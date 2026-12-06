@@ -4,15 +4,15 @@ function HowItWorks() {
   return (
     <section className="how-it-works" id="how-it-works">
       <div className="section-heading">
-        <span className="section-label">THREE SIMPLE STEPS</span>
+        <span className="section-label">THREE BEAUTIFULLY SIMPLE STEPS</span>
 
         <h2>
-          From experience to finished in <span>three steps.</span>
+          From “where do I start?” to <span>ready to apply.</span>
         </h2>
 
         <p>
-          A focused process that captures the details that matter and
-          turns them into clear, recruiter-ready content.
+          No blank-page panic. No résumé-writing degree required. Just a
+          guided process that handles the awkward part—making you sound brilliant.
         </p>
       </div>
 
@@ -20,33 +20,33 @@ function HowItWorks() {
         <div className="step-card">
           <div className="step-number">01</div>
 
-          <h3>Share your details</h3>
+          <h3>Bring the receipts</h3>
 
           <p>
-            Answer a few guided questions about your
-            background, education, skills and experience.
+            Add your experience, education, skills, and proudest projects.
+            Humble is charming; your résumé should still show the good stuff.
           </p>
         </div>
 
         <div className="step-card">
           <div className="step-number">02</div>
 
-          <h3>Let AI help you</h3>
+          <h3>Let AI find the sparkle</h3>
 
           <p>
-            Get help turning your information into
-            clear, professional resume content.
+            Transform plain responsibilities into focused, relevant language
+            that makes your value unmistakably easy to understand.
           </p>
         </div>
 
         <div className="step-card">
           <div className="step-number">03</div>
 
-          <h3>Preview and download</h3>
+          <h3>Inspect, polish, conquer</h3>
 
           <p>
-            Review your resume, make adjustments and
-            download your finished PDF.
+            Preview every section, make it unmistakably yours, then download
+            the polished PDF and send it somewhere ambitious.
           </p>
         </div>
       </div>

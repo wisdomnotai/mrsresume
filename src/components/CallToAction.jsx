@@ -5,24 +5,24 @@ function CallToAction() {
   return (
     <section className="cta-section" id="get-started">
       <div className="cta-content">
-        <span className="cta-label">START YOUR APPLICATION</span>
+        <span className="cta-label">YOUR NEXT CHAPTER STARTS HERE</span>
 
         <h2>
-          Put your experience
-          in <span>its best light.</span>
+          Give your ambition
+          <span> somewhere beautiful to land.</span>
         </h2>
 
         <p>
-          Create a clear, confident resume that reflects the value you
-          bring and gives recruiters a reason to take the next step.
+          Create a confident, career-ready résumé that earns a closer look—
+          in less time than it takes to overthink a subject line.
         </p>
 
         <Link to="/builder" className="cta-button">
-          Create my resume <ArrowRight size={17} aria-hidden="true" />
+          Make my résumé shine <ArrowRight size={18} aria-hidden="true" />
         </Link>
 
         <span className="cta-note">
-          Free to start · No design experience required
+          Free to start · Beautifully guided · No design degree required
         </span>
       </div>
     </section>

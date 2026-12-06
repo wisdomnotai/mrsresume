@@ -70,7 +70,7 @@ function ProjectsForm({ resumeData, setResumeData }) {
     <section className="projects-form">
       <div className="form-heading">
         <h2>Projects</h2>
-        <p>Showcase projects that demonstrate your experience and skills.</p>
+        <p>Give your best work a spotlight. The project, the problem, and your part.</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>

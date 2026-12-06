@@ -24,7 +24,7 @@ function PersonalInfoForm({ resumeData, setResumeData }) {
     <div className="personal-info-form">
       <div className="form-heading">
         <h2>Personal information</h2>
-        <p>Let's start with some basic information about you.</p>
+        <p>Start with the essentials—because first impressions deserve excellent details.</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>

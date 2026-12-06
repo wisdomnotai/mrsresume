@@ -48,7 +48,7 @@ function SkillsForm({ resumeData, setResumeData }) {
     <section className="skills-form">
       <div className="form-heading">
         <h2>Skills</h2>
-        <p>Add the skills that demonstrate what you can do.</p>
+        <p>Collect the abilities that make the right recruiter sit up and pay attention.</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
@@ -76,7 +76,7 @@ function SkillsForm({ resumeData, setResumeData }) {
         <h3>Added skills</h3>
 
         {resumeData.skills.length === 0 ? (
-          <p>No skills added yet.</p>
+          <p>No skills added yet. Add the things you do exceptionally well.</p>
         ) : (
           <ul>
             {resumeData.skills.map((item, index) => (
