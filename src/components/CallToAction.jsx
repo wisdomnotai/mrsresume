@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 function CallToAction() {
   return (
@@ -17,7 +18,7 @@ function CallToAction() {
         </p>
 
         <Link to="/builder" className="cta-button">
-          Create my resume <span aria-hidden="true">→</span>
+          Create my resume <ArrowRight size={17} aria-hidden="true" />
         </Link>
 
         <span className="cta-note">

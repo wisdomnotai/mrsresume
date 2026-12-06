@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, Download, Pencil, Undo2, WandSparkles } from "lucide-react";
 
 import PersonalInfoForm from "../components/PersonalInfoForm";
 import EducationForm from "../components/EducationForm";
@@ -246,11 +247,17 @@ function Builder() {
             </div>
 
             <div className="step-navigation">
-              <button type="button" onClick={handleBack} disabled={currentStep === 0}>Back</button>
+              <button type="button" onClick={handleBack} disabled={currentStep === 0}>
+                <ArrowLeft size={17} /> Back
+              </button>
               {currentStep < steps.length - 1 ? (
-                <button type="button" onClick={handleNext}>Save and continue</button>
+                <button type="button" onClick={handleNext}>
+                  Save and continue <ArrowRight size={17} />
+                </button>
               ) : (
-                <button type="button" onClick={handleSubmit}>Generate resume</button>
+                <button type="button" onClick={handleSubmit}>
+                  <Check size={17} /> Generate resume
+                </button>
               )}
             </div>
 
@@ -263,8 +270,12 @@ function Builder() {
             </div>
 
             <div className="preview-actions">
-              <button type="button" onClick={handleEdit}>Edit resume</button>
-              <button type="button" onClick={handleDownload} disabled={isDownloading}>{isDownloading ? "Preparing PDF..." : "Download PDF"}</button>
+              <button type="button" onClick={handleEdit}>
+                <Pencil size={17} /> Edit resume
+              </button>
+              <button type="button" onClick={handleDownload} disabled={isDownloading}>
+                <Download size={17} /> {isDownloading ? "Preparing PDF..." : "Download PDF"}
+              </button>
             </div>
 
             <div className="preview-layout">
@@ -275,7 +286,7 @@ function Builder() {
                     <h2>ATS Resume Optimizer</h2>
                   </div>
                   <button type="button" onClick={handleOptimize} disabled={isOptimizing}>
-                    {isOptimizing ? "Optimizing..." : "Optimize with AI"}
+                    <WandSparkles size={17} /> {isOptimizing ? "Optimizing..." : "Optimize with AI"}
                   </button>
                 </div>
 
@@ -296,8 +307,12 @@ function Builder() {
 
                 {showOptimized && optimizedData && (
                   <div className="ai-review-actions">
-                    <button type="button" className="apply-ai" onClick={handleApplyOptimization}>Apply changes</button>
-                    <button type="button" className="keep-original" onClick={handleKeepOriginal}>Keep original</button>
+                    <button type="button" className="apply-ai" onClick={handleApplyOptimization}>
+                      <Check size={17} /> Apply changes
+                    </button>
+                    <button type="button" className="keep-original" onClick={handleKeepOriginal}>
+                      <Undo2 size={17} /> Keep original
+                    </button>
                   </div>
                 )}
 

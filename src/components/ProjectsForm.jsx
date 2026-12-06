@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
 
 function ProjectsForm({ resumeData, setResumeData }) {
   const emptyProject = {
@@ -123,7 +124,8 @@ function ProjectsForm({ resumeData, setResumeData }) {
           />
         </div>
 
-        <button type="submit">
+        <button type="submit" className="form-primary-action">
+          <Plus size={17} />
           {editingIndex !== null ? "Update project" : "Add project"}
         </button>
       </form>
@@ -145,8 +147,11 @@ function ProjectsForm({ resumeData, setResumeData }) {
                   href={project.projectUrl}
                   target="_blank"
                   rel="noreferrer"
+                  className="project-link-icon"
+                  aria-label={`View ${project.name}`}
+                  title="View project"
                 >
-                  View project
+                  <ExternalLink size={16} />
                 </a>
               )}
 
@@ -154,15 +159,21 @@ function ProjectsForm({ resumeData, setResumeData }) {
                 <button
                   type="button"
                   onClick={() => handleEdit(index)}
+                  className="icon-button"
+                  aria-label={`Edit ${project.name}`}
+                  title="Edit"
                 >
-                  Edit
+                  <Pencil size={16} />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleDelete(index)}
+                  className="icon-button danger-icon-button"
+                  aria-label={`Delete ${project.name}`}
+                  title="Delete"
                 >
-                  Delete
+                  <Trash2 size={16} />
                 </button>
               </div>
             </div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Plus, X } from "lucide-react";
 
 function SkillsForm({ resumeData, setResumeData }) {
   const [skill, setSkill] = useState("");
@@ -64,7 +65,10 @@ function SkillsForm({ resumeData, setResumeData }) {
           />
         </div>
 
-        <button type="submit">Add skill</button>
+        <button type="submit" className="form-primary-action">
+          <Plus size={17} />
+          Add skill
+        </button>
         {skillMessage && <p className="inline-form-message" role="status">{skillMessage}</p>}
       </form>
 
@@ -82,8 +86,11 @@ function SkillsForm({ resumeData, setResumeData }) {
                 <button
                   type="button"
                   onClick={() => handleDelete(index)}
+                  className="skill-remove-button"
+                  aria-label={`Remove ${item}`}
+                  title="Remove skill"
                 >
-                  Remove
+                  <X size={13} />
                 </button>
               </li>
             ))}

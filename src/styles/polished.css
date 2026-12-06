@@ -325,6 +325,78 @@ button,
   line-height: 1.45;
 }
 
+/* Action icons */
+.builder-container button,
+.ai-tools button,
+.hero-primary-btn,
+.hero-secondary-btn,
+.cta-button,
+.project-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.builder-container .form-primary-action {
+  width: 100%;
+}
+
+.builder-container .icon-button,
+.builder-container .skill-remove-button,
+.project-link-icon {
+  width: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  margin: 10px 8px 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #edf3f0;
+  color: var(--green-dark);
+}
+
+.builder-container .danger-icon-button {
+  color: #a33a32;
+  background: #fff3f1;
+  border-color: #f1d4cf;
+}
+
+.builder-container .skill-remove-button {
+  width: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+}
+
+.project-link-icon {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.builder-container button svg,
+.ai-tools button svg,
+.hero-primary-btn svg,
+.hero-secondary-btn svg,
+.cta-button svg,
+.menu-toggle svg,
+.project-link-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.5;
+  flex: none;
+}
+
+.builder-container .icon-button svg,
+.builder-container .skill-remove-button svg,
+.project-link-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
+}
+
 @media (min-width: 720px) {
   .app-shell-header { height: 72px; padding: 0 32px; }
   .app-brand { font-size: 19px; }

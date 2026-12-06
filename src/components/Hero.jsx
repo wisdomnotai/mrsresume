@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, Play } from "lucide-react";
+import heroArtwork from "../assets/hero.png";
 
 function Hero() {
   return (
@@ -21,10 +23,11 @@ function Hero() {
         <div className="hero-buttons">
           <Link to="/builder" className="hero-primary-btn">
             Create your resume
-            <span aria-hidden="true">&nbsp;→</span>
+            <ArrowRight size={17} aria-hidden="true" />
           </Link>
 
           <a href="#how-it-works" className="hero-secondary-btn">
+            <Play size={16} aria-hidden="true" />
             See how it works
           </a>
         </div>
@@ -36,7 +39,7 @@ function Hero() {
       </div>
 
       <div className="hero-visual">
-        <img className="hero-dashboard" src="/src/assets/resume-dashboard.svg" alt="Example resume dashboard" />
+        <img className="hero-dashboard" src={heroArtwork} alt="Example resume dashboard" />
       </div>
     </section>
   );

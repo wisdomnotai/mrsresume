@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 
 function ExperienceForm({ resumeData, setResumeData }) {
   const emptyExperience = {
@@ -144,7 +145,8 @@ function ExperienceForm({ resumeData, setResumeData }) {
           />
         </div>
 
-        <button type="submit">
+        <button type="submit" className="form-primary-action">
+          <Plus size={17} />
           {editingIndex !== null ? "Update experience" : "Add experience"}
         </button>
       </form>
@@ -162,12 +164,12 @@ function ExperienceForm({ resumeData, setResumeData }) {
               <p>{item.startDate} - {item.endDate || "Present"}</p>
               <p>{item.description}</p>
 
-              <button type="button" onClick={() => handleEdit(index)}>
-                Edit
+              <button type="button" onClick={() => handleEdit(index)} className="icon-button" aria-label={`Edit ${item.jobTitle}`} title="Edit">
+                <Pencil size={16} />
               </button>
 
-              <button type="button" onClick={() => handleDelete(index)}>
-                Delete
+              <button type="button" onClick={() => handleDelete(index)} className="icon-button danger-icon-button" aria-label={`Delete ${item.jobTitle}`} title="Delete">
+                <Trash2 size={16} />
               </button>
             </div>
           ))

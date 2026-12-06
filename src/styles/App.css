@@ -1,4 +1,3 @@
-
 /* =========================================
    1. DESIGN SYSTEM
 ========================================= */
@@ -380,6 +379,52 @@ section {
   display: none;
 }
 
+.feature-showcase,
+.process-showcase {
+  width: 100%;
+  max-width: var(--container);
+  margin: 38px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 22px 55px rgba(20, 35, 29, 0.10);
+}
+
+.feature-showcase img,
+.process-showcase img {
+  width: 100%;
+  height: auto;
+}
+
+.hero-art {
+  width: min(760px, 94%);
+  margin: 42px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #eef5f1;
+  box-shadow: 0 28px 70px rgba(20, 35, 29, 0.14);
+  will-change: transform;
+}
+
+.hero-art:hover .hero-dashboard {
+  transform: scale(1.015);
+}
+
+.hero-dashboard {
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s cubic-bezier(.2,.7,.2,1);
+}
+
+.feature-icon svg,
+.step-number svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.4;
+}
+
 
 /* =========================================
    6. FEATURES SECTION
@@ -411,6 +456,7 @@ section {
   border-radius: 16px;
 
   transition: transform 0.25s ease;
+  will-change: transform, opacity;
 }
 
 .feature-card:hover {

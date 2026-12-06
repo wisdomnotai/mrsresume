@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 
 function EducationForm({ resumeData, setResumeData }) {
   // Store the current education form inputs
@@ -166,7 +167,8 @@ function EducationForm({ resumeData, setResumeData }) {
 
         {educationError && <p className="error-message">{educationError}</p>}
 
-        <button type="submit">
+        <button type="submit" className="form-primary-action">
+          <Plus size={17} />
           {editingIndex !== null ? "Update education" : "Add education"}
         </button>
       </form>
@@ -190,15 +192,21 @@ function EducationForm({ resumeData, setResumeData }) {
               <button
                 type="button"
                 onClick={() => handleEdit(index)}
+                className="icon-button"
+                aria-label={`Edit ${item.school}`}
+                title="Edit"
               >
-                Edit
+                <Pencil size={16} />
               </button>
 
               <button
                 type="button"
                 onClick={() => handleDelete(index)}
+                className="icon-button danger-icon-button"
+                aria-label={`Delete ${item.school}`}
+                title="Delete"
               >
-                Delete
+                <Trash2 size={16} />
               </button>
             </div>
           ))

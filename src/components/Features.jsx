@@ -1,3 +1,4 @@
+import { WandSparkles, LayoutTemplate, Download } from "lucide-react";
 import featureCards from "../assets/feature-cards.svg";
 
 function Features() {
@@ -18,7 +19,9 @@ function Features() {
 
       <div className="features-grid">
         <div className="feature-card">
-          <div className="feature-icon" aria-hidden="true">AI</div>
+          <div className="feature-icon" aria-hidden="true">
+            <WandSparkles />
+          </div>
           <h3>AI-powered writing</h3>
           <p>
             Transform your experience into concise, compelling content
@@ -27,7 +30,9 @@ function Features() {
         </div>
 
         <div className="feature-card">
-          <div className="feature-icon" aria-hidden="true">Aa</div>
+          <div className="feature-icon" aria-hidden="true">
+            <LayoutTemplate />
+          </div>
           <h3>Professional templates</h3>
           <p>
             Choose from carefully balanced layouts that keep your
@@ -36,7 +41,9 @@ function Features() {
         </div>
 
         <div className="feature-card">
-          <div className="feature-icon" aria-hidden="true">↓</div>
+          <div className="feature-icon" aria-hidden="true">
+            <Download />
+          </div>
           <h3>Ready-to-download PDF</h3>
           <p>
             Preview every section, make final edits, and export a clean,
